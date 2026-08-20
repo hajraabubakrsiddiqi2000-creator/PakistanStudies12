@@ -1,1 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SmartHealth Portal — Symptom Checker &amp; Care Locator</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B3B4F;        /* deep clinical navy */
+  --ink-soft:#4A5B63;   /* muted slate body text */
+  --teal:#127C7C;       /* trust teal - primary */
+  --teal-deep:#0C5C5C;
+  --mint:#3F9D82;       /* low severity / reassurance */
+  --amber:#C68A2E;      /* medium severity */
+  --coral:#D9524A;      /* high severity / urgent */
+  --paper:#F5FAFA;      /* soft white background */
+  --paper-2:#EAF3F2;
+  --line:#D8E6E4;
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Inter',ui-sans-serif,system-ui;color:var(--ink-soft);background:var(--paper);}
+.font-display{font-family:'Fraunces',serif;}
+.font-mono{font-family:'IBM Plex Mono',monospace;}
+.text-ink{color:var(--ink);}
+.bg-ink{background-color:var(--ink);}
+.text-teal{color:var(--teal);}
+.bg-teal{background-color:var(--teal);}
+.border-line{border-color:var(--line);}
+.bg-paper2{background-color:var(--paper-2);}
+*:focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:4px;}
+.chip{transition:all .15s ease;}
+.chip[aria-pressed="true"]{background:var(--teal); color:#fff; border-color:var(--teal);}
+.chip[aria-pressed="false"]:hover{border-color:var(--teal); color:var(--teal-deep);}
+.vitals-strip{background:var(--ink); overflow:hidden; position:relative;}
+.vitals-track{display:flex; gap:3.5rem; white-space:nowrap; animation:scroll-left 28s linear infinite;}
+@media (prefers-reduced-motion: reduce){ .vitals-track{animation:none;} }
+@keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
+.pulse-dot{display:inline-block;width:7px;height:7px;border-radius:9999px;background:#4FD1C5;animation:pulse-beat 1.6s ease-in-out infinite;}
+@keyframes pulse-beat{0%,100%{opacity:.4;transform:scale(.85);}50%{opacity:1;transform:scale(1.15);}}
+@media (prefers-reduced-motion: reduce){ .pulse-dot{animation:none;opacity:1;} }
+.ecg-wrap{overflow:hidden;}
+.ecg-line{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.1s ease-out forwards;}
+@keyframes draw{to{stroke-dashoffset:0;}}
+@media (prefers-reduced-motion: reduce){ .ecg-line{animation:none;stroke-dashoffset:0;} }
+.card-shadow{box-shadow:0 1px 2px rgba(11,59,79,.04), 0 8px 24px -12px rgba(11,59,79,.12);}
+.tab-btn[aria-selected="true"]{color:var(--ink); border-color:var(--teal);}
+.tab-btn[aria-selected="false"]{color:#8AA1A6; border-color:transparent;}
+input[type="range"]{accent-color:var(--teal);}
+::selection{background:var(--teal); color:#fff;}
+</style>
+</head>
+<body class="antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-white focus:text-ink focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:z-50">Skip to main content</a>
 
+<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
+<nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary">
+<a href="#top" class="flex items-center gap-2.5 group">
+<span class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-ink">
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="#4FD1C5" stroke-width="2.5" stroke-linecap="round"/></svg>
+</span>
+<span class="font-display font-semibold text-lg text-ink tracking-tight">SmartHealth</span>
+</a>
+<div class="hidden md:flex items-center gap-8 text-sm font-medium">
+<a href="#checker" class="text-ink-soft hover:text-teal transition-colors">Symptom Checker</a>
+<a href="#locator" class="text-ink-soft hover:text-teal transition-colors">Find Care</a>
+<a href="#dashboard" class="text-ink-soft hover:text-teal transition-colors">My Dashboard</a>
+</div>
+<a href="#checker" class="hidden sm:inline-flex items-center rounded-full bg-teal text-white text-sm font-semibold px-4 py-2 hover:bg-[var(--teal-deep)] transition-colors">Check symptoms</a>
+</nav>
+</header>
+
+<main id="main">
+<section id="top" class="relative">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-10 grid lg:grid-cols-2 gap-10 items-center">
+<div>
+<p class="font-mono text-xs tracking-widest text-teal uppercase mb-4 flex items-center gap-2">
+<span class="pulse-dot"></span> Preliminary guidance, not a diagnosis
+</p>
+<h1 class="font-display text-4xl sm:text-5xl leading-[1.08] text-ink font-semibold tracking-tight">
+What you feel first,<br class="hidden sm:block"> before you know what it is.
+</h1>
+<p class="mt-5 text-base sm:text-lg text-ink-soft max-w-lg">
+Tell us what's going on. We'll surface likely explanations, safe first steps to try at home, and — when it matters — exactly who nearby can see you next.
+</p>
+<div class="mt-8 flex flex-wrap gap-3">
+<a href="#checker" class="inline-flex items-center gap-2 rounded-full bg-ink text-white font-semibold px-6 py-3.5 hover:bg-[var(--teal-deep)] transition-colors">
+Check symptoms now
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+<a href="#locator" class="inline-flex items-center gap-2 rounded-full border-2 border-line text-ink font-semibold px-6 py-3.5 hover:border-teal hover:text-teal transition-colors">
+Find nearby care
+</a>
+</div>
+</div>
+<div class="card-shadow bg-white rounded-2xl border border-line p-6 sm:p-7">
+<p class="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-3">Quick start — what's bothering you?</p>
+<div id="hero-chip-row" class="flex flex-wrap gap-2" role="group" aria-label="Quick symptom picks"></div>
+<button id="hero-continue" class="mt-5 w-full rounded-xl bg-teal text-white font-semibold py-3 hover:bg-[var(--teal-deep)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" disabled>
+Continue to full check →
+</button>
+<p class="mt-3 text-xs text-ink-soft">Selections carry over into the checker below.</p>
+</div>
+</div>
+<div class="vitals-strip py-2.5" aria-hidden="true">
+<div class="vitals-track font-mono text-xs text-white/70 tracking-wide">
+<span>HRV &nbsp;62ms &nbsp;<span class="text-[#4FD1C5]">▲ stable</span></span>
+<span>2,140 self-checks completed today</span>
+<span>SPO₂ &nbsp;98% &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
+<span>318 clinics in network</span>
+<span>Avg. time to guidance: 47 sec</span>
+<span>RESP &nbsp;16/min &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
+<span>HRV &nbsp;62ms &nbsp;<span class="text-[#4FD1C5]">▲ stable</span></span>
+<span>2,140 self-checks completed today</span>
+<span>SPO₂ &nbsp;98% &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
+<span>318 clinics in network</span>
+<span>Avg. time to guidance: 47 sec</span>
+<span>RESP &nbsp;16/min &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
+</div>
+</div>
+</section>
+
+<section id="checker" class="py-16 max-w-7xl mx-auto px-5 sm:px-8">
+<div class="mb-10 text-center max-w-2xl mx-auto">
+<h2 class="font-display text-3xl sm:text-4xl text-ink font-semibold">Interactive Symptom Assessment</h2>
+<p class="mt-3 text-ink-soft">Select primary symptoms, adjust duration and severity, and receive evidence-based triage instructions instantly.</p>
+</div>
+
+<div class="grid lg:grid-cols-12 gap-8">
+<!-- Interactive Form Inputs -->
+<div class="lg:col-span-7 bg-white rounded-2xl border border-line p-6 sm:p-8 card-shadow space-y-8">
+<div>
+<label class="block text-sm font-semibold text-ink mb-3">1. Select Symptoms (Choose all that apply)</label>
+<div id="checker-chip-row" class="flex flex-wrap gap-2.5" role="group" aria-label="Symptom selection"></div>
+</div>
+
+<div class="border-t border-line pt-6">
+<div class="flex justify-between items-center mb-2">
+<label for="severity" class="text-sm font-semibold text-ink">2. Severity Level (0-10)</label>
+<span id="severity-val" class="font-mono text-sm font-bold text-teal">3 - Mild</span>
+</div>
+<input type="range" id="severity" min="1" max="10" value="3" class="w-full h-2 bg-paper-2 rounded-lg cursor-pointer">
+<div class="flex justify-between text-xs text-ink-soft mt-1.5 font-mono">
+<span>1 (Barely noticeable)</span>
+<span>5 (Moderate)</span>
+<span>10 (Severe)</span>
+</div>
+</div>
+
+<div class="border-t border-line pt-6">
+<label for="duration" class="block text-sm font-semibold text-ink mb-2">3. Symptom Duration</label>
+<select id="duration" class="w-full rounded-xl border border-line bg-paper text-ink p-3 text-sm focus:outline-none focus:border-teal">
+<option value="1">Less than 24 hours</option>
+<option value="3" selected>1 to 3 days</option>
+<option value="7">4 to 7 days</option>
+<option value="14">More than a week</option>
+</select>
+</div>
+
+<div class="border-t border-line pt-6">
+<label class="block text-sm font-semibold text-ink mb-2">4. Red Flag Warning Symptoms</label>
+<div class="space-y-2">
+<label class="flex items-center gap-3 text-sm text-ink-soft cursor-pointer">
+<input type="checkbox" id="redflag-chest" class="rounded border-line text-teal focus:ring-teal h-4 w-4">
+<span>Chest pressure or severe shortness of breath</span>
+</label>
+<label class="flex items-center gap-3 text-sm text-ink-soft cursor-pointer">
+<input type="checkbox" id="redflag-neuro" class="rounded border-line text-teal focus:ring-teal h-4 w-4">
+<span>Sudden weakness, confusion, or slurred speech</span>
+</label>
+</div>
+</div>
+</div>
+
+<!-- Dynamic Results Panel -->
+<div class="lg:col-span-5 flex flex-col">
+<div class="bg-white rounded-2xl border border-line p-6 sm:p-8 card-shadow flex-1 flex flex-col justify-between" id="results-card">
+<div>
+<div class="flex items-center justify-between border-b border-line pb-4 mb-6">
+<span class="text-xs font-mono uppercase tracking-wider text-ink-soft">Assessment Summary</span>
+<span id="triage-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Low Urgency</span>
+</div>
+
+<h3 id="triage-title" class="font-display text-2xl text-ink font-semibold mb-3">Self-Care Recommended</h3>
+<p id="triage-desc" class="text-sm text-ink-soft leading-relaxed mb-6">
+Based on your selections, home rest and monitoring are currently advised. Stay hydrated and avoid strenuous activities.
+</p>
+
+<div class="space-y-4">
+<h4 class="text-xs font-semibold text-ink uppercase tracking-wide">Suggested Next Steps</h4>
+<ul id="triage-steps" class="text-sm space-y-2 text-ink-soft font-medium">
+<li class="flex items-center gap-2"><span class="text-teal">•</span> Hydrate frequently with electrolytes</li>
+<li class="flex items-center gap-2"><span class="text-teal">•</span> Track temperature every 6 hours</li>
+<li class="flex items-center gap-2"><span class="text-teal">•</span> Re-evaluate if symptoms persist past 3 days</li>
+</ul>
+</div>
+</div>
+
+<div class="mt-8 border-t border-line pt-6">
+<a href="#locator" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-ink text-white font-semibold py-3 hover:bg-[var(--teal-deep)] transition-colors text-sm">
+Find Nearby Clinics
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 9l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="locator" class="py-16 bg-paper-2 border-t border-b border-line">
+<div class="max-w-7xl mx-auto px-5 sm:px-8">
+<div class="mb-10 text-center max-w-2xl mx-auto">
+<h2 class="font-display text-3xl sm:text-4xl text-ink font-semibold">Find Care Nearby</h2>
+<p class="mt-3 text-ink-soft">Locate urgent care centers, primary clinics, and emergency facilities matched to your needs.</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-6">
+<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-xs font-mono text-teal font-semibold">0.8 MILES AWAY</span>
+<h3 class="font-display text-xl text-ink font-semibold mt-1">Metro Urgent Care</h3>
+</div>
+<span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">Open Now</span>
+</div>
+<p class="text-sm text-ink-soft mb-4">Walk-ins welcome for non-emergency illness and injuries. On-site X-ray &amp; lab work.</p>
+<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
+<p>📍 1042 Beacon St, Suite B</p>
+<p>⏱️ Estimated Wait: ~15 mins</p>
+</div>
+<button class="w-full py-2.5 border border-teal text-teal font-semibold rounded-xl text-sm hover:bg-teal hover:text-white transition-colors">Book Arrival Time</button>
+</div>
+
+<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-xs font-mono text-teal font-semibold">1.5 MILES AWAY</span>
+<h3 class="font-display text-xl text-ink font-semibold mt-1">Pine Valley Family Clinic</h3>
+</div>
+<span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-semibold">Closing 6 PM</span>
+</div>
+<p class="text-sm text-ink-soft mb-4">Comprehensive primary care services, routine checkups, and chronic care management.</p>
+<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
+<p>📍 408 Oakridge Lane</p>
+<p>⏱️ Appointments Available Today</p>
+</div>
+<button class="w-full py-2.5 border border-teal text-teal font-semibold rounded-xl text-sm hover:bg-teal hover:text-white transition-colors">Schedule Appointment</button>
+</div>
+
+<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
+<div class="flex justify-between items-start mb-4">
+<div>
+<span class="text-xs font-mono text-rose-600 font-semibold">3.2 MILES AWAY</span>
+<h3 class="font-display text-xl text-ink font-semibold mt-1">St. Jude Medical Center</h3>
+</div>
+<span class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">24/7 ER</span>
+</div>
+<p class="text-sm text-ink-soft mb-4">Full emergency care services equipped for severe medical crises and trauma.</p>
+<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
+<p>📍 800 Medical Center Dr</p>
+<p>⏱️ Level 1 Emergency Services</p>
+</div>
+<button class="w-full py-2.5 bg-ink text-white font-semibold rounded-xl text-sm hover:bg-[var(--teal-deep)] transition-colors">Get Directions</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="bg-ink text-white py-12 border-t border-line/10">
+<div class="max-w-7xl mx-auto px-5 sm:px-8 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
+<div>
+<span class="font-display font-semibold text-xl tracking-tight">SmartHealth Portal</span>
+<p class="text-xs text-white/60 mt-1">Providing safe, intelligent medical guidance when you need it most.</p>
+</div>
+<div class="text-xs text-white/40 max-w-md text-center sm:text-right">
+Disclaimer: SmartHealth is an informational tool and does not provide formal medical diagnosis or treatment. In case of emergency, call 911 immediately.
+</div>
+</div>
+</footer>
+
+<script>
+const SYMPTOMS = [
+  "Headache", "Fever", "Cough", "Sore Throat", 
+  "Fatigue", "Nausea", "Dizziness", "Joint Pain"
+];
+
+let selectedSymptoms = new Set();
+
+function initChips() {
+  const heroRow = document.getElementById("hero-chip-row");
+  const checkerRow = document.getElementById("checker-chip-row");
+
+  SYMPTOMS.forEach(symptom => {
+    // Hero Chip
+    const heroBtn = document.createElement("button");
+    heroBtn.className = "chip px-3 py-1.5 rounded-full border border-line text-xs font-medium text-ink bg-paper";
+    heroBtn.setAttribute("aria-pressed", "false");
+    heroBtn.textContent = symptom;
+    heroBtn.onclick = () => toggleSymptom(symptom);
+    heroRow.appendChild(heroBtn);
+
+    // Checker Chip
+    const checkerBtn = document.createElement("button");
+    checkerBtn.className = "chip px-3.5 py-2 rounded-full border border-line text-xs font-medium text-ink bg-paper";
+    checkerBtn.setAttribute("aria-pressed", "false");
+    checkerBtn.textContent = symptom;
+    checkerBtn.onclick = () => toggleSymptom(symptom);
+    checkerRow.appendChild(checkerBtn);
+  });
+}
+
+function toggleSymptom(symptom) {
+  if (selectedSymptoms.has(symptom)) {
+    selectedSymptoms.delete(symptom);
+  } else {
+    selectedSymptoms.add(symptom);
+  }
+  updateUI();
+}
+
+function updateUI() {
+  // Update chip presses
+  document.querySelectorAll("#hero-chip-row .chip, #checker-chip-row .chip").forEach(btn => {
+    const isSelected = selectedSymptoms.has(btn.textContent.trim());
+    btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+  });
+
+  // Enable/disable hero continue button
+  const heroContinue = document.getElementById("hero-continue");
+  heroContinue.disabled = selectedSymptoms.size === 0;
+
+  evaluateTriage();
+}
+
+function evaluateTriage() {
+  const severity = parseInt(document.getElementById("severity").value);
+  const redflagChest = document.getElementById("redflag-chest").checked;
+  const redflagNeuro = document.getElementById("redflag-neuro").checked;
+
+  const badge = document.getElementById("triage-badge");
+  const title = document.getElementById("triage-title");
+  const desc = document.getElementById("triage-desc");
+  const steps = document.getElementById("triage-steps");
+
+  if (redflagChest || redflagNeuro || severity >= 8) {
+    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
+    badge.textContent = "High Urgency / Emergency";
+    title.textContent = "Seek Immediate Emergency Care";
+    desc.textContent = "Your reported symptoms indicate a potentially serious condition requiring immediate evaluation by a medical professional.";
+    steps.innerHTML = `
+      <li class="flex items-center gap-2 text-rose-700 font-semibold"><span class="text-rose-600">•</span> Call emergency services (911) or visit the nearest ER</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Do not drive yourself if experiencing dizziness or severe pain</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Keep track of when symptoms began</li>
+    `;
+  } else if (severity >= 5 || selectedSymptoms.size >= 3) {
+    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
+    badge.textContent = "Moderate Urgency";
+    title.textContent = "Schedule Urgent Care Visit";
+    desc.textContent = "Your symptoms warrant clinical evaluation within the next 24 hours to ensure proper treatment and comfort.";
+    steps.innerHTML = `
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Visit a nearby Urgent Care clinic today</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Rest and stay hydrated</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Monitor for any sudden worsening of symptoms</li>
+    `;
+  } else {
+    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
+    badge.textContent = "Low Urgency";
+    title.textContent = "Self-Care Recommended";
+    desc.textContent = "Based on your selections, home rest and monitoring are currently advised. Stay hydrated and avoid strenuous activities.";
+    steps.innerHTML = `
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Hydrate frequently with electrolytes</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Track temperature every 6 hours</li>
+      <li class="flex items-center gap-2"><span class="text-teal">•</span> Re-evaluate if symptoms persist past 3 days</li>
+    `;
+  }
+}
+
+// Event Listeners
+document.getElementById("severity").addEventListener("input", (e) => {
+  const val = e.target.value;
+  let label = "Mild";
+  if (val >= 8) label = "Severe";
+  else if (val >= 5) label = "Moderate";
+  
+  document.getElementById("severity-val").textContent = `${val} - ${label}`;
+  evaluateTriage();
+});
+
+document.getElementById("duration").addEventListener("change", evaluateTriage);
+document.getElementById("redflag-chest").addEventListener("change", evaluateTriage);
+document.getElementById("redflag-neuro").addEventListener("change", evaluateTriage);
+
+document.getElementById("hero-continue").addEventListener("click", () => {
+  document.getElementById("checker").scrollIntoView({ behavior: "smooth" });
+});
+
+// Initialize on page load
+initChips();
+</script>
+</body>
+</html>
