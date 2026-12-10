@@ -1,404 +1,994 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>SmartHealth Portal — Symptom Checker &amp; Care Locator</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pakistan Studies: Units 01–12 Study Guide</title>
+<meta name="claude:search" content="Study guide for Pakistan Studies Units 01 to 12: ideology, political development, land and environment, forests, minerals and telecommunication, industry, national integration, tourism, constitutional development, rights, foreign policy and international organizations. Includes notes, model answers, flashcards and quizzes.">
 <style>
-:root{
-  --ink:#0B3B4F;        /* deep clinical navy */
-  --ink-soft:#4A5B63;   /* muted slate body text */
-  --teal:#127C7C;       /* trust teal - primary */
-  --teal-deep:#0C5C5C;
-  --mint:#3F9D82;       /* low severity / reassurance */
-  --amber:#C68A2E;      /* medium severity */
-  --coral:#D9524A;      /* high severity / urgent */
-  --paper:#F5FAFA;      /* soft white background */
-  --paper-2:#EAF3F2;
-  --line:#D8E6E4;
-}
-html{scroll-behavior:smooth;}
-body{font-family:'Inter',ui-sans-serif,system-ui;color:var(--ink-soft);background:var(--paper);}
-.font-display{font-family:'Fraunces',serif;}
-.font-mono{font-family:'IBM Plex Mono',monospace;}
-.text-ink{color:var(--ink);}
-.bg-ink{background-color:var(--ink);}
-.text-teal{color:var(--teal);}
-.bg-teal{background-color:var(--teal);}
-.border-line{border-color:var(--line);}
-.bg-paper2{background-color:var(--paper-2);}
-*:focus-visible{outline:3px solid var(--teal); outline-offset:2px; border-radius:4px;}
-.chip{transition:all .15s ease;}
-.chip[aria-pressed="true"]{background:var(--teal); color:#fff; border-color:var(--teal);}
-.chip[aria-pressed="false"]:hover{border-color:var(--teal); color:var(--teal-deep);}
-.vitals-strip{background:var(--ink); overflow:hidden; position:relative;}
-.vitals-track{display:flex; gap:3.5rem; white-space:nowrap; animation:scroll-left 28s linear infinite;}
-@media (prefers-reduced-motion: reduce){ .vitals-track{animation:none;} }
-@keyframes scroll-left{ from{transform:translateX(0);} to{transform:translateX(-50%);} }
-.pulse-dot{display:inline-block;width:7px;height:7px;border-radius:9999px;background:#4FD1C5;animation:pulse-beat 1.6s ease-in-out infinite;}
-@keyframes pulse-beat{0%,100%{opacity:.4;transform:scale(.85);}50%{opacity:1;transform:scale(1.15);}}
-@media (prefers-reduced-motion: reduce){ .pulse-dot{animation:none;opacity:1;} }
-.ecg-wrap{overflow:hidden;}
-.ecg-line{stroke-dasharray:340;stroke-dashoffset:340;animation:draw 1.1s ease-out forwards;}
-@keyframes draw{to{stroke-dashoffset:0;}}
-@media (prefers-reduced-motion: reduce){ .ecg-line{animation:none;stroke-dashoffset:0;} }
-.card-shadow{box-shadow:0 1px 2px rgba(11,59,79,.04), 0 8px 24px -12px rgba(11,59,79,.12);}
-.tab-btn[aria-selected="true"]{color:var(--ink); border-color:var(--teal);}
-.tab-btn[aria-selected="false"]{color:#8AA1A6; border-color:transparent;}
-input[type="range"]{accent-color:var(--teal);}
-::selection{background:var(--teal); color:#fff;}
+:root{--bg:#f6f7f9;--fg:#15181d;--card:#fff;--muted:#616b78;--accent:#0f7b5a;--border:#e2e5ea;--shadow:0 1px 3px rgba(0,0,0,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1113;--fg:#e8ebef;--card:#171b1f;--muted:#97a1ad;--accent:#4fd1a5;--border:#262c33;--shadow:none}}
+:root[data-theme=dark]{--bg:#0e1113;--fg:#e8ebef;--card:#171b1f;--muted:#97a1ad;--accent:#4fd1a5;--border:#262c33;--shadow:none}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,sans-serif}
+main{max-width:820px;margin:auto;padding:20px 16px 56px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:1.35rem;margin:0}
+h2{font-size:1.05rem;margin:0;color:var(--accent)}
+h3{font-size:.95rem;margin:14px 0 4px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0;margin:14px 0;box-shadow:var(--shadow)}
+.card>summary{padding:14px 18px;cursor:pointer;list-style:none;font-weight:600}
+.card>summary::-webkit-details-marker{display:none}
+.card>summary:after{content:"+";float:right;color:var(--muted)}
+.card[open]>summary:after{content:"−"}
+.in{padding:0 18px 16px}
+.btn{font:inherit;font-size:.85rem;background:var(--card);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn:disabled{opacity:.4;cursor:default}
+ul{margin:6px 0;padding-left:20px}li{margin:4px 0}
+table{width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0}
+th,td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--bg)}
+.callout{border-left:3px solid var(--accent);background:var(--bg);padding:8px 12px;border-radius:0 8px 8px 0;margin:8px 0}
+body.recall b,body.recall strong{filter:blur(6px);cursor:pointer;transition:filter .15s}
+body.recall b.peek,body.recall strong.peek{filter:none}
+.fill{display:inline-block;min-width:70px;border-bottom:1px dashed var(--muted);cursor:pointer;color:transparent;user-select:none}
+.fill.show{color:var(--accent);font-weight:600;border-bottom-color:transparent}
+.flash{min-height:130px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:1.05rem;padding:18px;border-radius:12px;background:var(--bg);border:1px dashed var(--border);cursor:pointer;user-select:none}
+.flash.back{color:var(--accent);font-weight:600}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;margin-top:12px;flex-wrap:wrap}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.opt.no{border-color:#c2410c}
+.exp{font-size:.9rem;color:var(--muted);min-height:1.3em;margin-top:6px}
+.score,.prog{font-weight:600;margin-top:10px}
+.mono{font-family:ui-monospace,monospace;font-size:.85rem}
+
+.mapbox{position:relative;margin:10px 0 14px;border:1px solid var(--border);border-radius:12px;background:var(--bg);padding:10px}
+.mapbox svg{width:100%;height:auto;display:block}
+.land{fill:var(--card);stroke:var(--muted);stroke-width:1.2}
+.lbl{font-size:9px;fill:var(--muted);pointer-events:none}
+.pin{cursor:pointer}
+.pin circle{stroke:#fff;stroke-width:1.5}
+.pin:focus{outline:none}
+.pin.sel circle{stroke:var(--fg);stroke-width:2.5}
+.mfilt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.mfilt .btn{font-size:.78rem;padding:4px 9px;display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+.popup{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(92%,340px);background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:12px 14px;z-index:5}
+.popup h4{margin:0 0 4px;font-size:.98rem;color:var(--accent)}
+.popup .tag{font-size:.75rem;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em}
+.popup p{margin:4px 0;font-size:.9rem}
+.popup .x{position:absolute;top:6px;right:8px;background:none;border:0;color:var(--muted);font-size:1.1rem;cursor:pointer}
+.mhint{font-size:.8rem;color:var(--muted);margin:0 0 6px}
 </style>
 </head>
-<body class="antialiased">
-<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:bg-white focus:text-ink focus:px-4 focus:py-2 focus:rounded-md focus:shadow-lg focus:z-50">Skip to main content</a>
-
-<header class="sticky top-0 z-40 bg-paper/90 backdrop-blur border-b border-line">
-<nav class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary">
-<a href="#top" class="flex items-center gap-2.5 group">
-<span class="relative flex h-8 w-8 items-center justify-center rounded-lg bg-ink">
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2v20M2 12h20" stroke="#4FD1C5" stroke-width="2.5" stroke-linecap="round"/></svg>
-</span>
-<span class="font-display font-semibold text-lg text-ink tracking-tight">SmartHealth</span>
-</a>
-<div class="hidden md:flex items-center gap-8 text-sm font-medium">
-<a href="#checker" class="text-ink-soft hover:text-teal transition-colors">Symptom Checker</a>
-<a href="#locator" class="text-ink-soft hover:text-teal transition-colors">Find Care</a>
-<a href="#dashboard" class="text-ink-soft hover:text-teal transition-colors">My Dashboard</a>
-</div>
-<a href="#checker" class="hidden sm:inline-flex items-center rounded-full bg-teal text-white text-sm font-semibold px-4 py-2 hover:bg-[var(--teal-deep)] transition-colors">Check symptoms</a>
-</nav>
+<body>
+<main>
+<header>
+  <h1>Pakistan Studies: Units 01–12</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn" id="recallBtn">Active Recall: Off</button>
+    <button class="btn" id="themeBtn">Theme</button>
+  </div>
 </header>
+<p class="mono" style="color:var(--muted);margin:6px 0 0">Tap a bold term in Active Recall mode to reveal it. Tap a gap to fill it in.</p>
 
-<main id="main">
-<section id="top" class="relative">
-<div class="max-w-7xl mx-auto px-5 sm:px-8 pt-14 pb-10 grid lg:grid-cols-2 gap-10 items-center">
-<div>
-<p class="font-mono text-xs tracking-widest text-teal uppercase mb-4 flex items-center gap-2">
-<span class="pulse-dot"></span> Preliminary guidance, not a diagnosis
-</p>
-<h1 class="font-display text-4xl sm:text-5xl leading-[1.08] text-ink font-semibold tracking-tight">
-What you feel first,<br class="hidden sm:block"> before you know what it is.
-</h1>
-<p class="mt-5 text-base sm:text-lg text-ink-soft max-w-lg">
-Tell us what's going on. We'll surface likely explanations, safe first steps to try at home, and — when it matters — exactly who nearby can see you next.
-</p>
-<div class="mt-8 flex flex-wrap gap-3">
-<a href="#checker" class="inline-flex items-center gap-2 rounded-full bg-ink text-white font-semibold px-6 py-3.5 hover:bg-[var(--teal-deep)] transition-colors">
-Check symptoms now
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a>
-<a href="#locator" class="inline-flex items-center gap-2 rounded-full border-2 border-line text-ink font-semibold px-6 py-3.5 hover:border-teal hover:text-teal transition-colors">
-Find nearby care
-</a>
+<details class="card" open>
+<summary>Map of Pakistan</summary>
+<div class="in">
+<p class="mhint">Tap a pin to learn about that place. Use the filters to show or hide categories. Pin positions and the outline are approximate and not to scale.</p>
+<div class="mapbox" id="mapAll">
+<div class="mfilt"></div>
+<svg viewBox="0 0 495 455" role="img" aria-label="Schematic map of Pakistan and nearby places"></svg>
+<div class="popup" hidden></div>
 </div>
 </div>
-<div class="card-shadow bg-white rounded-2xl border border-line p-6 sm:p-7">
-<p class="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-3">Quick start — what's bothering you?</p>
-<div id="hero-chip-row" class="flex flex-wrap gap-2" role="group" aria-label="Quick symptom picks"></div>
-<button id="hero-continue" class="mt-5 w-full rounded-xl bg-teal text-white font-semibold py-3 hover:bg-[var(--teal-deep)] transition-colors disabled:opacity-40 disabled:cursor-not-allowed" disabled>
-Continue to full check →
-</button>
-<p class="mt-3 text-xs text-ink-soft">Selections carry over into the checker below.</p>
-</div>
-</div>
-<div class="vitals-strip py-2.5" aria-hidden="true">
-<div class="vitals-track font-mono text-xs text-white/70 tracking-wide">
-<span>HRV &nbsp;62ms &nbsp;<span class="text-[#4FD1C5]">▲ stable</span></span>
-<span>2,140 self-checks completed today</span>
-<span>SPO₂ &nbsp;98% &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
-<span>318 clinics in network</span>
-<span>Avg. time to guidance: 47 sec</span>
-<span>RESP &nbsp;16/min &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
-<span>HRV &nbsp;62ms &nbsp;<span class="text-[#4FD1C5]">▲ stable</span></span>
-<span>2,140 self-checks completed today</span>
-<span>SPO₂ &nbsp;98% &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
-<span>318 clinics in network</span>
-<span>Avg. time to guidance: 47 sec</span>
-<span>RESP &nbsp;16/min &nbsp;<span class="text-[#4FD1C5]">normal range</span></span>
-</div>
-</div>
-</section>
+</details>
 
-<section id="checker" class="py-16 max-w-7xl mx-auto px-5 sm:px-8">
-<div class="mb-10 text-center max-w-2xl mx-auto">
-<h2 class="font-display text-3xl sm:text-4xl text-ink font-semibold">Interactive Symptom Assessment</h2>
-<p class="mt-3 text-ink-soft">Select primary symptoms, adjust duration and severity, and receive evidence-based triage instructions instantly.</p>
+<details class="card">
+<summary>Unit 01 · Ideological Basis of Pakistan</summary>
+<div class="in">
+<h3>Key timeline</h3>
+<table>
+<tr><th>Date</th><th>Event</th></tr>
+<tr><td>712 AD</td><td>Conquest of Sindh by Muslim forces</td></tr>
+<tr><td>1206</td><td>Qutbuddin Aibak launches Muslim rule in India (to 1857)</td></tr>
+<tr><td>1857–58</td><td>War of Independence; British Raj established</td></tr>
+<tr><td>1867</td><td>Urdu–Hindi controversy begins</td></tr>
+<tr><td>1875</td><td>MAO school founded by Sir Syed Ahmad Khan</td></tr>
+<tr><td>1877 / 1920</td><td>MAO upgraded to college / to MAO University</td></tr>
+<tr><td>1885</td><td>Indian National Congress formed</td></tr>
+<tr><td>1905</td><td>Partition of Bengal (annulled 1911)</td></tr>
+<tr><td>30 Dec 1906</td><td>Muhammadan Educational Conference at Dacca; All-India Muslim League formed, Sir Agha Khan as president</td></tr>
+<tr><td>1 Oct 1906</td><td>Simla Deputation meets Viceroy Lord Minto</td></tr>
+<tr><td>1912 / 1913</td><td>Kanpur mosque partly demolished / Muslim League changes objectives</td></tr>
+<tr><td>1918–1923</td><td>Khilafat Movement (Ottoman Caliphate); Turkey abolishes Khilafat in 1924</td></tr>
+<tr><td>1928 / 1929</td><td>Nehru Report / Quaid-i-Azam's Fourteen Points</td></tr>
+<tr><td>1930</td><td>Allahabad Address by Allama Iqbal (separate Muslim state)</td></tr>
+<tr><td>1930–32</td><td>Three Round Table Conferences</td></tr>
+<tr><td>1937–39</td><td>Congress Ministries; 22 Dec 1939 "Day of Deliverance"</td></tr>
+<tr><td>22–24 Mar 1940</td><td>Lahore Resolution (Minto Park, presented by A.K. Fazlul Haq)</td></tr>
+<tr><td>30 Mar 1942</td><td>Cripps Mission Plan</td></tr>
+<tr><td>1944</td><td>Gandhi–Jinnah Talks (failed, Sept 1944)</td></tr>
+<tr><td>1945–46</td><td>Simla Conference (June 1945); Central and provincial elections</td></tr>
+<tr><td>16 May 1946</td><td>Cabinet Mission Plan announced</td></tr>
+<tr><td>16 Aug 1946</td><td>Direct Action Day</td></tr>
+<tr><td>3 Jun 1947</td><td>Third June Plan (Mountbatten)</td></tr>
+<tr><td>17 Aug 1947</td><td>Radcliffe Award announced</td></tr>
+<tr><td>11 Aug 1947</td><td>Quaid-i-Azam elected first president of Constituent Assembly</td></tr>
+<tr><td>14 Aug 1947</td><td>Pakistan wins independence</td></tr>
+</table>
+<h3>Key points</h3>
+<ul>
+<li><b>Two-Nation Theory:</b> Muslims are a distinct nation with their own religion, culture, history and way of life, so they need a separate homeland.</li>
+<li><b>Sir Syed's Aligarh Movement</b> aimed to remove tension between Muslims and the British, motivate Muslims to learn Western education, enable them for government jobs, and make them loyal to the British.</li>
+<li><b>Muslim League change of objectives (1913):</b> on Quaid-i-Azam's suggestion, the League aimed at self-government and Hindu–Muslim unity.</li>
+<li><b>Lucknow Pact:</b> Congress accepted separate electorates and one-third Muslim representation in the Central Assembly.</li>
+<li><b>Quaid's Fourteen Points</b> answered the Nehru Report, which ignored Muslim demands.</li>
+<li><b>Iqbal's 1930 address</b> proposed a consolidated North-West Indian Muslim state.</li>
+<li><b>Cabinet Mission:</b> India as a federation (Foreign Affairs, Defence and Communications at Centre); Group A Hindu provinces, Group B Muslim provinces (Punjab, Sindh, NWFP), Group C Bengal and Assam. The League accepted it, then rejected it after the Congress disputed the grouping.</li>
+<li><b>Partition plan:</b> British announcement of 20 Feb 1947; Mountbatten arrived 22 Mar 1947; Indian Independence Act 18 Jul 1947.</li>
+<li><b>Early problems:</b> Radcliffe Award (unfair Punjab and Bengal boundaries, Gurdaspur and Pathankot issues), division of assets (Pakistan received 750 million rupees of 4 billion but got only part), military division, administrative and capital problems (Karachi chosen as capital), 6.5 million refugees (Refugee Fund, ministry for rehabilitation), State Bank inaugurated 1 July 1948 (Zahid Hussain as governor).</li>
+<li><b>Quaid's services:</b> refugee rehabilitation; advice to public servants to serve the nation, not masters; advice to students to avoid active politics; opposition to provincialism ("We are all Pakistanis"); foreign policy of non-alignment; UN membership 30 Sep 1947.</li>
+</ul>
+<div class="callout"><b>Recall:</b> Quaid-i-Azam died on <span class="fill" onclick="this.classList.add('show')">11 September 1948</span>. Liaquat Ali Khan was assassinated on <span class="fill" onclick="this.classList.add('show')">16 October 1951</span> in <span class="fill" onclick="this.classList.add('show')">Rawalpindi</span>.</div>
 </div>
+</details>
 
-<div class="grid lg:grid-cols-12 gap-8">
-<!-- Interactive Form Inputs -->
-<div class="lg:col-span-7 bg-white rounded-2xl border border-line p-6 sm:p-8 card-shadow space-y-8">
-<div>
-<label class="block text-sm font-semibold text-ink mb-3">1. Select Symptoms (Choose all that apply)</label>
-<div id="checker-chip-row" class="flex flex-wrap gap-2.5" role="group" aria-label="Symptom selection"></div>
-</div>
-
-<div class="border-t border-line pt-6">
-<div class="flex justify-between items-center mb-2">
-<label for="severity" class="text-sm font-semibold text-ink">2. Severity Level (0-10)</label>
-<span id="severity-val" class="font-mono text-sm font-bold text-teal">3 - Mild</span>
-</div>
-<input type="range" id="severity" min="1" max="10" value="3" class="w-full h-2 bg-paper-2 rounded-lg cursor-pointer">
-<div class="flex justify-between text-xs text-ink-soft mt-1.5 font-mono">
-<span>1 (Barely noticeable)</span>
-<span>5 (Moderate)</span>
-<span>10 (Severe)</span>
-</div>
-</div>
-
-<div class="border-t border-line pt-6">
-<label for="duration" class="block text-sm font-semibold text-ink mb-2">3. Symptom Duration</label>
-<select id="duration" class="w-full rounded-xl border border-line bg-paper text-ink p-3 text-sm focus:outline-none focus:border-teal">
-<option value="1">Less than 24 hours</option>
-<option value="3" selected>1 to 3 days</option>
-<option value="7">4 to 7 days</option>
-<option value="14">More than a week</option>
-</select>
-</div>
-
-<div class="border-t border-line pt-6">
-<label class="block text-sm font-semibold text-ink mb-2">4. Red Flag Warning Symptoms</label>
-<div class="space-y-2">
-<label class="flex items-center gap-3 text-sm text-ink-soft cursor-pointer">
-<input type="checkbox" id="redflag-chest" class="rounded border-line text-teal focus:ring-teal h-4 w-4">
-<span>Chest pressure or severe shortness of breath</span>
-</label>
-<label class="flex items-center gap-3 text-sm text-ink-soft cursor-pointer">
-<input type="checkbox" id="redflag-neuro" class="rounded border-line text-teal focus:ring-teal h-4 w-4">
-<span>Sudden weakness, confusion, or slurred speech</span>
-</label>
-</div>
-</div>
-</div>
-
-<!-- Dynamic Results Panel -->
-<div class="lg:col-span-5 flex flex-col">
-<div class="bg-white rounded-2xl border border-line p-6 sm:p-8 card-shadow flex-1 flex flex-col justify-between" id="results-card">
-<div>
-<div class="flex items-center justify-between border-b border-line pb-4 mb-6">
-<span class="text-xs font-mono uppercase tracking-wider text-ink-soft">Assessment Summary</span>
-<span id="triage-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Low Urgency</span>
-</div>
-
-<h3 id="triage-title" class="font-display text-2xl text-ink font-semibold mb-3">Self-Care Recommended</h3>
-<p id="triage-desc" class="text-sm text-ink-soft leading-relaxed mb-6">
-Based on your selections, home rest and monitoring are currently advised. Stay hydrated and avoid strenuous activities.
-</p>
-
-<div class="space-y-4">
-<h4 class="text-xs font-semibold text-ink uppercase tracking-wide">Suggested Next Steps</h4>
-<ul id="triage-steps" class="text-sm space-y-2 text-ink-soft font-medium">
-<li class="flex items-center gap-2"><span class="text-teal">•</span> Hydrate frequently with electrolytes</li>
-<li class="flex items-center gap-2"><span class="text-teal">•</span> Track temperature every 6 hours</li>
-<li class="flex items-center gap-2"><span class="text-teal">•</span> Re-evaluate if symptoms persist past 3 days</li>
+<details class="card">
+<summary>Unit 02 · Political Development in Pakistan</summary>
+<div class="in">
+<h3>Timeline of governments</h3>
+<table>
+<tr><th>Period</th><th>Leader and key events</th></tr>
+<tr><td>1947–1951</td><td>Quaid-i-Azam (Governor-General), Liaquat Ali Khan (PM); Quaid's death 11 Sep 1948</td></tr>
+<tr><td>1951–1958</td><td>Khawaja Nazimuddin (PM, dismissed 17 Apr 1953); Muhammad Ali Bogra (appointed 24 Oct 1954); Chaudhry Muhammad Ali (8 Sep 1956); Suhrawardy (11 Oct 1957); Chundrigar (16 Dec 1957); Feroze Khan Noon (7 Oct 1958 dismissed)</td></tr>
+<tr><td>1954</td><td>Governor-General Ghulam Muhammad dissolves the Constituent Assembly (24 Oct); Iskander Mirza replaces him</td></tr>
+<tr><td>1955</td><td>West Pakistan's provinces merged into One Unit</td></tr>
+<tr><td>1956</td><td>First constitution; Iskander Mirza becomes first President</td></tr>
+<tr><td>1958–1969</td><td>Ayub Khan era: martial law 7 Oct 1958; Mirza forced to resign 27 Oct 1958; PODO, EBDO, Basic Democracies (1959), 1962 presidential constitution; Jan 1965 election won by Ayub over Fatima Jinnah</td></tr>
+<tr><td>25 Mar 1969</td><td>Ayub Khan resigns; Yahya Khan takes over</td></tr>
+<tr><td>1969–1971</td><td>Yahya Khan era: Legal Framework Order (Mar 1970, 313 seats, One Unit abolished, universal adult franchise); Dec 1970 election (Awami League 160 of 162 East Pakistan seats; PPP 81 West Pakistan seats); deadlock; 1971 war</td></tr>
+<tr><td>1971–1977</td><td>Zulfikar Ali Bhutto: 1973 constitution (unanimously passed); Simla Agreement 1972; Delhi Agreement 1974; nationalisation; nuclear programme (1974 nuclear tests); Balochistan military action; PNA protests; Zia martial law 5 Jul 1977</td></tr>
+<tr><td>1977–1988</td><td>Zia-ul-Haq: Hudood Ordinances; Federal Shariat Court (1980); Bhutto executed 4 Apr 1979; Soviet–Afghan War (1979–89); 8th Amendment; Article 58(2)(b); Zia died in a plane crash 17 Aug 1988</td></tr>
+<tr><td>1988–1999</td><td>Democratic era: Benazir Bhutto (1988, first woman PM of a Muslim country) and Nawaz Sharif governments dismissed by presidents</td></tr>
+<tr><td>1997–1999</td><td>Nawaz Sharif's second term; 2/3 majority; 13th and 15th amendment era; atomic tests 28 May 1998; Kargil War (May–July 1999)</td></tr>
+<tr><td>1999–2008</td><td>Musharraf era: 12 Oct 1999 coup; "War on Terror" after 11 Sep 2001; 2002 elections</td></tr>
+<tr><td>2008–2013</td><td>PPP government: Yousaf Raza Gilani PM; Asif Ali Zardari President; 18th Amendment (April 2010); NFC Award 2009 (provinces' share 45% to 57.5%)</td></tr>
+<tr><td>2013–2018</td><td>PML-N: Nawaz Sharif (third term); CPEC agreements</td></tr>
+<tr><td>2018–2022</td><td>PTI government: Imran Khan PM; PDM alliance; no-confidence motion April 2022</td></tr>
+<tr><td>2022–2024</td><td>Shahbaz Sharif PM; caretaker interim government under Anwaar-ul-Haq Kakar</td></tr>
+<tr><td>Feb 2024</td><td>General elections; coalition government, Shahbaz Sharif PM, Asif Ali Zardari President</td></tr>
+<tr><td>6–10 May 2025</td><td>Pakistan–India conflict: Operation Bunyan-um-Marsoos; ceasefire after US request; Asim Munir promoted to Field Marshal</td></tr>
+</table>
+<h3>Key points</h3>
+<ul>
+<li><b>Ayub's Basic Democracies:</b> 80,000 BD members formed the electoral college for the president.</li>
+<li><b>1965 War:</b> Rann of Kutch clashes (April); full war 6 Sep 1965; Major Aziz Bhatti defeated a brigade at BRB Canal; Chawinda tank battle; PAF shot down 75 Indian aircraft; UN ceasefire 22 Sep 1965; Tashkent Declaration Jan 1966 (USSR mediation).</li>
+<li><b>1971 War:</b> India intervened 21 Nov 1971; full-scale war from 3 Dec 1971; Pakistan faced a force 20 times larger; Gen. A.A.K. Niazi agreed to ceasefire on 16 Dec 1971.</li>
+<li><b>Ayub's downfall:</b> anger over Tashkent; Bhutto resigned as foreign minister and mobilised protests.</li>
+<li><b>Bhutto's Pakistan:</b> Pakistan left the Commonwealth; the Islamic Summit and nuclear programme (Dr. Abdul Qadeer Khan) were pursued.</li>
+</ul>
+<div class="callout"><b>Recall:</b> The 1973 constitution was passed <span class="fill" onclick="this.classList.add('show')">unanimously</span>. The 1971 ceasefire was agreed on <span class="fill" onclick="this.classList.add('show')">16 December 1971</span>.</div>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Sir Syed Ahmad Khan</h3>
+<ul>
+<li><b>Educational services:</b> urged modern education after 1857; founded the MAO school (1875), upgraded to a college (1877), later Aligarh Muslim University (1920); set up schools in Moradabad and Ghazipur; founded the Scientific Society (1864) and the Aligarh Institute Gazette (1866); wrote in <i>Tahzib-ul-Akhlaq</i>.</li>
+<li><b>Political services:</b> wrote <i>The Causes of the Indian Revolt</i> to ease British hostility; advised "education first, politics later"; opposed the Congress (1885) as a Hindu body; laid the intellectual base of the Two-Nation Theory.</li>
+</ul>
+<h3>Causes of the All-India Muslim League (1906)</h3>
+<ul>
+<li>Reaction to the Partition of Bengal (1905); the Simla Deputation (1906) sought safeguards such as separate electorates.</li>
+<li>Fear of Hindu dominance after the Congress was formed (1885), and the Urdu–Hindi controversy (1867).</li>
+<li>Sir Syed's movement had already created an educated, politically aware Muslim community.</li>
+</ul>
+<h3>Article 58(2)(b)</h3>
+<ul>
+<li>Added by the 8th Amendment (1985) under Zia; intended as a safeguard but used between 1988 and 1996 to dismiss four elected governments.</li>
+<li>Shifted power from Parliament to the Presidency, causing frequent changes of government and weak policies.</li>
+</ul>
+<h3>Bhutto era (1971–1977)</h3>
+<ul>
+<li><b>Positive:</b> 1973 constitution; Islamic measures (Friday holiday, ban on liquor and gambling); Islamic Summit in Lahore (1974); nuclear programme after India's 1974 test; land reform and nationalisation to reduce elite dominance.</li>
+<li><b>Negative:</b> nationalisation caused inefficiency and lost investor confidence; authoritarian treatment of opposition; inflation and unemployment; 1977 rigging protests led to Zia's coup in July 1977.</li>
+</ul>
+<h3>Problems at inception (1947) and solutions</h3>
+<ul>
+<li><b>Refugees (about 6.5 million):</b> Refugee Relief Fund, food, housing, land distribution; settled mainly in Punjab and Sindh.</li>
+<li><b>Administration:</b> Karachi named capital; new ministries; Civil Service of Pakistan formed.</li>
+<li><b>Finance:</b> received only part of its assets (700 million of 750 million rupees); State Bank set up on 1 July 1948.</li>
+<li><b>Industry and agriculture:</b> few industrial units; new industrial estates; PIDC formed; canals repaired.</li>
+<li><b>Boundaries and Kashmir:</b> Radcliffe Award disputes (Gurdaspur); Kashmir raised at the UN; ceasefire in 1949.</li>
+<li><b>Princely states:</b> most acceded peacefully through negotiation.</li>
+<li><b>Constitution and water:</b> Objective Resolution (1949) set the framework; the canal water dispute was settled by the Indus Waters Treaty (1960).</li>
+</ul>
+<h3>Pakistan in the Soviet–Afghan War</h3>
+<ul>
+<li>Hosted over 3 million Afghan refugees; trained and armed Mujahideen with US and Saudi aid; allied with the US and received billions in aid; highlighted the issue at the UN.</li>
+<li><b>Consequences:</b> positive: international standing and aid; negative: refugees, the Kalashnikov and drug culture, sectarian violence and long-term instability.</li>
 </ul>
 </div>
-</div>
+</details>
 
-<div class="mt-8 border-t border-line pt-6">
-<a href="#locator" class="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-ink text-white font-semibold py-3 hover:bg-[var(--teal-deep)] transition-colors text-sm">
-Find Nearby Clinics
-<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M19 9l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-</a>
+<details class="card">
+<summary>Unit 03 · Land of Pakistan and Environmental Hazards</summary>
+<div class="in">
+<ul>
+<li><b>Location:</b> 24.35°N to 37.05°N; 61°E to 78°E; area 796,096 km²; coastline 1,046 km; Durand Line with Afghanistan 2,252 km; Indian border about 2,912 km; Wakhan strip (about 20 km) separates from Tajikistan; China border about 600 km (Karakoram).</li>
+<li><b>Geopolitical importance:</b> bridge between South Asia and Central Asia; warm-water ports Karachi, Bin Qasim, Gwadar; Khyber and Khunjerab passes; Karakoram Highway (completed 1979, opened 1986).</li>
+<li><b>Mountain ranges:</b> Karakoram (K2, second-highest), Himalayas, Hindu Kush; Gilgit-Baltistan has many peaks above 8,000 m.</li>
+<li><b>Historical sites:</b> Mohenjo-daro (Larkana), Harappa (about 25 km north of Sahiwal), Taxila; Badshahi Mosque, Shalimar Gardens, Jahangir's Tomb, Mahabat Khan Mosque.</li>
+<li><b>Major cities:</b> Islamabad (capital, 540 m, planned in zones); Lahore (industrial hub, Minar-e-Pakistan, Badshahi Masjid, Allama Iqbal airport); Karachi (most populous city, "City of Lights"); Peshawar (Khyber Pass, Islamia College); Quetta (1,680 m, Bolan Pass, Ziarat Residency); Muzaffarabad (138 km from Rawalpindi/Islamabad, confluence of Jhelum and Neelum).</li>
+<li><b>Climate hazards:</b> global warming (greenhouse gases CO₂, methane, CFCs); Pakistan has semi-arid climate; drought; floods (Monsoon, Western depressions; 2010 floods); snow storm at Murree (Jan 2022); cyclones mostly hit Sindh coast; cyclone Shaheen (2023).</li>
+<li><b>Earthquakes:</b> Quetta 31 May 1935 (7.7, about 70,000 died); Kashmir 8 Oct 2005 (7.6, over 100,000 died); Ketch Baluchistan 24 Sep 2013 (7.7).</li>
+<li><b>Water and air pollution:</b> factories and vehicles; Lahore smog; water pollution from sewage, plastics and chemicals; dams and irrigation cause waterlogging and salinity.</li>
+<li><b>Disaster management:</b> NDMA coordinates the national response through NEOC; Disaster Management Cycle: mitigation, preparedness, response, recovery; PMD provides weather forecasts.</li>
+<li><b>Flood control:</b> Water Management and Flood Protection Department; dams (Rawal, Khanpur, Kurram Garhi, Bhakar); Indus Water Accord 1991.</li>
+</ul>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Importance of Gwadar Port for Balochistan</h3>
+<ul>
+<li><b>Trade gateway:</b> links Pakistan, China, Central Asia and the Middle East; near the Strait of Hormuz.</li>
+<li><b>Jobs and infrastructure:</b> construction, shipping and trade jobs; Makran Coastal Highway and Gwadar International Airport.</li>
+<li><b>Industry and tourism:</b> Gwadar Free Zone and SEZs attract investment; coastline supports tourism and services.</li>
+<li><b>Revenue and welfare:</b> port duties and taxes fund schools, hospitals, water and electricity.</li>
+<li><b>Strategy:</b> strengthens coastal security and regional stability.</li>
+</ul>
+<h3>Effects of floods</h3>
+<ul>
+<li><b>Environment:</b> water pollution from sewage and chemicals; soil erosion; loss of biodiversity; damage to roads and bridges.</li>
+<li><b>Human life:</b> displacement and migration; loss of life and property; waterborne diseases and mental-health problems; economic losses to farming, tourism and industry.</li>
+<li><b>Example:</b> on 22 July 2010 flash floods hit KP, Punjab and Balochistan, killing about 1,000 people and displacing 100,000.</li>
+</ul>
+<h3>From the slides: location and geography</h3>
+<ul>
+<li>Pakistan spans about 1,600 km north to south and 885 km west to east; area 796,096 sq km.</li>
+<li><b>Trade routes:</b> the North Atlantic route and the Asia-Pacific route pass the region; Karachi, Bin Qasim and Gwadar are warm-water ports.</li>
+<li><b>CPEC:</b> signed 20 April 2015; estimated cost $46 billion; runs from Kashgar to Gwadar.</li>
+<li><b>Karakoram Highway:</b> 1,300 km in total (887 km in Pakistan), completed 1979, opened 1986, linking Kashgar to Hasan Abdal.</li>
+<li><b>Geopolitics:</b> Pakistan's position between China, India, Russia and Afghanistan makes it a trade corridor, security buffer and diplomatic bridge. Joined the UN (1947), SEATO (1954), RCD (1964), OIC (1969), ECO (1985) and SAARC (1985).</li>
+<li><b>Government:</b> legislature (parliament), executive (PM and cabinet; President as head of state) and judiciary.</li>
+<li><b>Provinces:</b> after the 18th Amendment, residuary powers (education, health, labour, environment, agriculture, tourism) belong to the provinces. AJK has full internal self-government; Gilgit-Baltistan is semi-autonomous.</li>
+<li><b>Hazards:</b> human causes are quick and visible; natural causes change the climate slowly. Floods are worsened by glacier melt and monsoon rains.</li>
+</ul>
+<h3>Water pollution: causes, effects, solutions</h3>
+<ul>
+<li><b>Causes:</b> industrial waste, agricultural runoff, untreated sewage, plastics and oil spills.</li>
+<li><b>Effects:</b> waterborne diseases (cholera, typhoid), damage to aquatic ecosystems, unsafe drinking water, toxins in the food chain.</li>
+<li><b>Solutions:</b> treat waste before release, reduce chemical use, control plastics, enforce laws.</li>
+</ul>
 </div>
-</div>
-</div>
-</div>
-</section>
+</details>
 
-<section id="locator" class="py-16 bg-paper-2 border-t border-b border-line">
-<div class="max-w-7xl mx-auto px-5 sm:px-8">
-<div class="mb-10 text-center max-w-2xl mx-auto">
-<h2 class="font-display text-3xl sm:text-4xl text-ink font-semibold">Find Care Nearby</h2>
-<p class="mt-3 text-ink-soft">Locate urgent care centers, primary clinics, and emergency facilities matched to your needs.</p>
+<details class="card">
+<summary>Unit 04 · Natural Vegetation and Forests of Pakistan</summary>
+<div class="in">
+<table>
+<tr><th>Altitude</th><th>Forest type</th></tr>
+<tr><td>Above 5,000 m</td><td>Snow line; permanent snow on Himalayas, Hindu Kush, Karakoram</td></tr>
+<tr><td>4,000–4,500 m</td><td>Alpine forests (Chitral, Dir, Kohistan)</td></tr>
+<tr><td>1,000–3,000 m</td><td>Coniferous evergreen forests (north); Rawalpindi, Murree, Quetta, Kalat; sub-tropical scrub on lower Himalayan foothills</td></tr>
+<tr><td>Up to 1,000 m</td><td>Tropical thorn forests (Punjab plains, Sindh, Balochistan); Riverian Bela forests along the Indus</td></tr>
+<tr><td>Sea level</td><td>Mangroves (Sindh and Balochistan coasts)</td></tr>
+</table>
+<ul>
+<li><b>Forest cover:</b> about 5% of land (as of 2024); a stable economy needs at least 20–25%.</li>
+<li><b>Productive forests:</b> grow naturally, dense canopy, timber for commerce. <b>Protective forests:</b> planted by people or government for protection, shade and barren-land reclamation.</li>
+<li><b>Irrigated plantations:</b> control erosion, waterlogging and salinity; eucalyptus planted along roads and canals; Changa Manga (1866, Lahore) was Pakistan's first irrigated forest.</li>
+<li><b>Mangroves:</b> grow on tidal flats of Indus and Hub delta; trees 3–8 m; Avicennia and Rhizophora main species; store up to five times more carbon per hectare than terrestrial forests; protect coasts against storms and tsunamis; threatened by dams, urbanisation and oil spills.</li>
+<li><b>Deforestation causes:</b> agriculture, tourism, industry, urban development, firewood, overgrazing; effects include erosion, siltation of dams, floods, loss of biodiversity and crop loss.</li>
+<li><b>Afforestation:</b> Billion Tree Tsunami (Khyber Pakhtunkhwa); Miyawaki urban forests; Khan Rural Support Project (Baluchistan).</li>
+<li><b>Geospatial tools:</b> GIS, Remote Sensing, GPS; LiDAR; drones and satellites to monitor forests.</li>
+</ul>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Importance of afforestation</h3>
+<ul>
+<li><b>Economic:</b> jobs in planting, nurseries and wood industries; timber, fuel, resin and honey supply; less dependence on imported wood; protects farmland and livestock; supports tourism in Swat, Murree and Kaghan.</li>
+<li><b>Social:</b> cleaner air; protection from floods and landslides; community teamwork; outdoor learning and recreation; fodder and fuel for rural families.</li>
+</ul>
+<h3>Effects of deforestation</h3>
+<ul>
+<li><b>On land:</b> soil erosion; siltation of rivers and dams; flash floods and landslides (2010 floods worsened by northern deforestation); desertification in parts of Sindh and southern Punjab; loss of biodiversity; pollution.</li>
+<li><b>On the economy:</b> less timber and medicinal plants; lower crop yields; flood losses (2010 damage over $10 billion); reduced water storage and hydropower; damage to tourism in Swat and Kaghan.</li>
+</ul>
+<h3>Mangroves and climate change</h3>
+<ul>
+<li><b>Carbon sequestration:</b> roots and sediments trap carbon, up to five times more per hectare than terrestrial forests.</li>
+<li><b>Coastal protection:</b> reduce erosion and storm damage; important for Pakistan's coast.</li>
+<li><b>Biodiversity and livelihoods:</b> breeding grounds for fish and birds; provide fish and crabs for coastal communities.</li>
+<li><b>Conservation:</b> focusing only on carbon can clash with local needs, so policy, law and community participation are essential.</li>
+</ul>
+<h3>From the slides</h3>
+<ul>
+<li><b>Miyawaki plantation:</b> developed in Japan by botanist Akira Miyawaki; dense, multilayered forests of native species that grow fast and are self-sustaining.</li>
+<li><b>Seed balls:</b> an afforestation technique using seed-filled balls.</li>
+<li><b>Geospatial tools:</b> GIS, Remote Sensing, GPS, LiDAR, drones and satellites for mapping forests.</li>
+<li><b>Impact on lifestyle:</b> compare regions using seven headings: climate; vegetation and forest cover; economic activities; settlement and housing; lifestyle, clothing and food; transport and communication; modern development.</li>
+</ul>
 </div>
+</details>
 
-<div class="grid lg:grid-cols-3 gap-6">
-<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
-<div class="flex justify-between items-start mb-4">
-<div>
-<span class="text-xs font-mono text-teal font-semibold">0.8 MILES AWAY</span>
-<h3 class="font-display text-xl text-ink font-semibold mt-1">Metro Urgent Care</h3>
+<details class="card">
+<summary>Unit 05 · Mineral, Power Resources and Telecommunication</summary>
+<div class="in">
+<h3>Minerals</h3>
+<table>
+<tr><th>Type</th><th>Key points</th></tr>
+<tr><td>Metallic</td><td>Iron ore (Chiniot, Kalabagh in Punjab; Nokundi, Balochistan); copper and gold (Saindak, Reko Diq in Balochistan; Chitral, Dir, Hazara); chromite (Muslim Bagh, Khanozai, Wadh); lead (Khuzdar, Lasbela, Quetta)</td></tr>
+<tr><td>Non-metallic</td><td>Gypsum (Khewra, Dera Ghazi Khan, Mianwali, Kohat); limestone (Salt Range, Balochistan, KP); rock salt (Khewra); marble (Khyber Agency, Swabi, Swat, Chaghi); granite (Gilgit, Dir, Chitral, Swabi, Swat)</td></tr>
+<tr><td>Energy</td><td>Coal (Tharparkar, Lakhra, Salt Range, Quetta); Thar coalfield among the largest lignite reserves; natural gas (Sui field in Balochistan, largest); oil (Pothohar plateau, Badin, Hyderabad)</td></tr>
+<tr><td>Gemstones</td><td>Emeralds (Swat); rubies (Hunza); topaz and aquamarine (Shigar and Skardu)</td></tr>
+</table>
+<h3>Energy</h3>
+<ul>
+<li><b>Hydroelectric:</b> renewable; Tarbela, Mangla, Warsak, Ghazi Barotha dams; high initial cost; displacement; seasonal flow variability.</li>
+<li><b>Nuclear:</b> KANUPP (Karachi, 1971); Chashma; uses uranium (non-renewable); radioactive waste; accident risk.</li>
+<li><b>Wind:</b> Jhampir (Sindh), Gharo-Keti Bandar corridor; no emissions; intermittent output.</li>
+<li><b>Solar:</b> over 300 sunny days; Quaid-e-Azam Solar Park (Bahawalpur, 100 MW), Bhalwal (Sargodha, 90 MW), Matiari (Sindh, 60 MW).</li>
+<li><b>Biofuel and biogas:</b> crop waste and animal manure; Punjab Biogas Pilot Project; disadvantage: competes with food production.</li>
+</ul>
+<h3>Telecommunication</h3>
+<ul>
+<li><b>Recent improvements:</b> 192.3 million users (25% rise); 3G/4G over 80% coverage; affordable data rates; smart classrooms; virtual labs; digital classrooms; distance learning and educational TV during COVID-19; e-learning platforms.</li>
+<li><b>Radio, TV, phones, internet:</b> radio supplies educational and market information; TV (Teleschool) supported education during COVID-19; phones enable e-learning, mobile banking and e-commerce; internet drives education, industry, services and trade.</li>
+<li><b>Challenges:</b> high cost in sparse areas; mountainous and border terrain; security issues in Balochistan and FATA; unreliable power supply; digital divide; misinformation and privacy risks.</li>
+<li><b>Artificial intelligence:</b> improves network management, personalised learning, automated grading and 24/7 chatbot support.</li>
+</ul>
+<div class="callout"><b>Note for teachers (Unit 05):</b> the most crucial negative effects of the internet on people's lives, with suggested solutions.</div>
+<h2 style="margin:18px 0 4px">Slide notes</h2>
+<h3>Four types of minerals</h3>
+<table>
+<tr><th>Type</th><th>Definition</th><th>Examples</th></tr>
+<tr><td><b>Metallic</b></td><td>Have a metallic appearance or properties</td><td>Copper, gold, chromite, lead</td></tr>
+<tr><td><b>Non-metallic</b></td><td>No metallic appearance and no metal elements</td><td>Gypsum, limestone, rock salt, granite</td></tr>
+<tr><td><b>Energy</b></td><td>Used as a source of energy</td><td>Coal, gas, oil</td></tr>
+<tr><td><b>Gemstones</b></td><td>Precious natural stones useful in many ways</td><td>Emerald, ruby, topaz, aquamarine</td></tr>
+</table>
+<h3>Metallic minerals</h3>
+<table>
+<tr><th>Mineral</th><th>Location</th><th>Uses</th></tr>
+<tr><td>Iron</td><td>Chiniot, Kalabagh</td><td>Steel production</td></tr>
+<tr><td>Copper</td><td>KP; Balochistan (Saindak, Reko Diq)</td><td>Electrical wiring, construction, industrial machinery</td></tr>
+<tr><td>Gold</td><td>Balochistan; Waziristan (Saindak, Reko Diq)</td><td>Jewellery, electronics, medicine, radiation shielding, mobile phones, satellites</td></tr>
+<tr><td>Chromite</td><td>Muslim Bagh, Khanozai, Wadh</td><td>Stainless steel, refractory material, pigments</td></tr>
+<tr><td>Lead</td><td>Lasbela, Khuzdar, Sargodha, Mardan, Swat</td><td>Car batteries, paints, pigments, ammunition</td></tr>
+</table>
+<h3>Non-metallic minerals</h3>
+<table>
+<tr><th>Mineral</th><th>Location</th><th>Uses</th></tr>
+<tr><td>Gypsum</td><td>Khewra, Dera Ghazi Khan, Kohat</td><td>Fertilizers, cement, plaster, sulphuric acid, paper, paint</td></tr>
+<tr><td>Limestone</td><td>KP; Salt Range (Punjab)</td><td>Steel manufacturing, construction, cement</td></tr>
+<tr><td>Rock salt</td><td>Khewra salt mine (Punjab)</td><td>Soda ash, caustic soda, textiles</td></tr>
+<tr><td>Marble</td><td>Swabi, Swat, Chagai</td><td>Sculpture, monuments, interior decoration</td></tr>
+<tr><td>Granite</td><td>Gilgit, Dir, Chitral</td><td>Floor tiles, buildings, paving stones</td></tr>
+</table>
+<h3>Energy minerals</h3>
+<ul>
+<li><b>Coal</b> (Tharparkar, Salt Range, Quetta): cheap energy, jobs, less import dependence; but pollution, land degradation, displacement.</li>
+<li><b>Natural gas</b> (Sui, Khairpur, Mazrani): power, heating, cooking, fertilizers; cleaner than coal and easy to pipe; handle with care, as leaks release poisonous gases.</li>
+<li><b>Oil</b> (Potohar plateau, Attock, Chakwal, Jhelum, Kohat, Badin): high energy density, fuel for power and transport, raw material for fertilizers and plastics; pollution and greenhouse gases.</li>
+</ul>
+<h3>Non-renewable vs renewable energy</h3>
+<ul>
+<li><b>Non-renewable</b> (oil, coal, gas, nuclear): found deep in the earth, take millions of years to form, limited and cannot be replaced quickly.</li>
+<li><b>Nuclear energy:</b> produced by fission in reactors; no greenhouse gases during operation, but uranium cannot be regenerated, and radioactive waste is a long-term risk. Pakistan's first plant was KANUPP (1971); Chashma is another. All are controlled by the PAEC (Pakistan Atomic Energy Commission).</li>
+<li><b>Renewable</b> (solar, wind, hydro, biofuel): found in nature, replenished naturally, do not run out; clean, reduce imported fuel and greenhouse gases.</li>
+</ul>
+<table>
+<tr><th>Source</th><th>Examples in Pakistan</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Hydroelectric</td><td>Mangla, Tarbela, Ghazi Barotha</td><td>Jobs, low running cost, few greenhouse gases</td><td>High initial cost, resettlement, seasonal water variation</td></tr>
+<tr><td>Solar</td><td>Solar farms</td><td>Zero emissions, installable anywhere</td><td>Weather-dependent, large land needed, maintenance</td></tr>
+<tr><td>Wind</td><td>Jhampir, Gharo-Keti Bandar wind corridor (Sindh and Balochistan coasts)</td><td>Climate-friendly, low running and maintenance cost</td><td>Weather-dependent, noise, risk to wildlife, land needed</td></tr>
+<tr><td>Biofuel</td><td>Agricultural and animal waste; Punjab biogas pilot project</td><td>Waste management, rural development</td><td>Investment cost, land degradation, food-security concerns</td></tr>
+</table>
+<h3>Mining: growth potential and challenges</h3>
+<ul>
+<li><b>Growth:</b> foreign investment; roads, railways and power around mining zones; domestic coal and gas for energy; technology and skills transfer; export revenue (copper, gold, chromite); jobs and poverty reduction in rural areas; raw materials for steel, cement and building.</li>
+<li><b>Challenges:</b> weak policies and regulation; deforestation and erosion; old methods and lack of capital; poor roads and railways; dust and air pollution; water pollution from chemical spills; noise and blasting that disturb wildlife; displacement of local people.</li>
+<li><b>Measures:</b> strict laws and regular audits; modern technology to reduce waste and water use; land restoration of mined areas; buffer zones; water sprays and tree planting to control dust.</li>
+</ul>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Mining and economic growth</h3>
+<ul>
+<li>Drivers: job creation, government revenue (royalties, taxes, licences), infrastructure such as roads and ports, and value addition.</li>
+<li><b>Policies:</b> a clear, stable regulatory framework; investment incentives; local content; environmental rules; technology transfer; community engagement; capacity building.</li>
+<li><b>Minimising damage:</b> environmental impact assessments, reclamation of mined land, waste management and stakeholder engagement.</li>
+</ul>
+<h3>Balancing energy sources</h3>
+<ul>
+<li>Diversify the mix of fossil fuels, hydropower and renewables (solar, wind) to reduce import dependence.</li>
+<li>Invest in renewables to cut emissions and create jobs; improve efficiency; modernise transmission networks; build storage for grid reliability.</li>
+<li>Use public–private partnerships; build local expertise; ensure equitable access for underserved communities.</li>
+</ul>
+<h3>Telecommunication and development</h3>
+<ul>
+<li><b>Education:</b> internet and mobile access; online learning platforms; digital literacy; AI-based learning in remote areas (pg 97–98).</li>
+<li><b>Healthcare:</b> telemedicine for remote areas; health information systems; emergency services.</li>
+<li><b>Economic opportunity:</b> new jobs and markets, especially in e-commerce and freelancing.</li>
+<li><b>Negative effects:</b> distraction, cybercrime and social problems linked to misuse (pg 94).</li>
+</ul>
 </div>
-<span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold">Open Now</span>
-</div>
-<p class="text-sm text-ink-soft mb-4">Walk-ins welcome for non-emergency illness and injuries. On-site X-ray &amp; lab work.</p>
-<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
-<p>📍 1042 Beacon St, Suite B</p>
-<p>⏱️ Estimated Wait: ~15 mins</p>
-</div>
-<button class="w-full py-2.5 border border-teal text-teal font-semibold rounded-xl text-sm hover:bg-teal hover:text-white transition-colors">Book Arrival Time</button>
-</div>
+</details>
 
-<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
-<div class="flex justify-between items-start mb-4">
-<div>
-<span class="text-xs font-mono text-teal font-semibold">1.5 MILES AWAY</span>
-<h3 class="font-display text-xl text-ink font-semibold mt-1">Pine Valley Family Clinic</h3>
+<details class="card">
+<summary>Unit 06 · Industry, Livestock &amp; Fish Farming</summary>
+<div class="in">
+<table>
+<tr><th>Sector</th><th>Key points</th></tr>
+<tr><td><b>Cement</b></td><td>Pakistan is the <b>14th largest</b> cement producer; plants cluster in Punjab and KP.</td></tr>
+<tr><td><b>Steel</b></td><td>Concentrated in Karachi (Pakistan Steel Mills); essential for roads, railways, bridges.</td></tr>
+<tr><td><b>Sugar</b></td><td>Depends on sugarcane from Punjab and Sindh; provides rural jobs; faces yield, pollution and technology issues.</td></tr>
+<tr><td><b>Textiles &amp; cotton</b></td><td>Major source of exports and jobs; challenges include pests, water scarcity, poor working conditions and child labour.</td></tr>
+<tr><td><b>Fertilizer</b></td><td>Vital for crop yields and food security; energy-intensive with environmental concerns.</td></tr>
+</table>
+<ul>
+<li><b>Cottage industry:</b> household-based, minimal capital (carpets, embroidery, pottery, brassware); employs rural women.</li>
+<li><b>Small-scale (SMEs):</b> flexible, but often lack storage, quality control and training.</li>
+<li><b>Large-scale:</b> textiles, automobiles, food processing, pharmaceuticals; mass production and exports, but high energy costs and pollution.</li>
+<li><b>Special Economic Zones (SEZs):</b> provide transport, power, water and waste treatment to attract investment. Examples: Dhabeji, Allama Iqbal Industrial City, Quaid-e-Azam Apparel Park.</li>
+</ul>
+<div class="callout"><b>Unemployment</b> was about <b>8%</b> in 2024. Causes: low literacy, weak skills, lack of training. Household effects: lower income, poverty, poor health and schooling. National effects: lower productivity, higher welfare costs, social instability.</div>
+<ul>
+<li><b>Fish farming (aquaculture):</b> carp, tilapia and catfish raised in ponds, tanks or cages.</li>
+<li><b>Fishing:</b> <b>1,050 km</b> coastline on the Arabian Sea; contributes about 1% of GDP.</li>
+<li><b>Gwadar Port</b> links to the Middle East, Africa and Central Asia. The Makran Coastal Highway cut Karachi–Gwadar travel from <b>48 hours to 7 hours</b>.</li>
+<li><b>Livestock:</b> breeding, feeding, healthcare and housing of cattle, buffaloes, goats, sheep and poultry.</li>
+<li><b>Sustainable practice:</b> rotational grazing, integrated pest management, organic farming, solar power, drip irrigation, rainwater harvesting.</li>
+</ul>
+<h2 style="margin:18px 0 4px">Slide notes</h2>
+<h3>Overall effects of industry</h3>
+<ul>
+<li><b>Benefits:</b> job creation, GDP growth, better trade, economic development, technological innovation.</li>
+<li><b>Disadvantages:</b> pollution, geographical challenges, human displacement, water depletion.</li>
+<li><b>Common challenges:</b> outdated technology, delayed payments, pests and raw material prices, child labour, pricing of finished products.</li>
+</ul>
+<h3>Major industries</h3>
+<table>
+<tr><th>Industry</th><th>Location</th><th>Challenges</th><th>Advantages</th><th>Disadvantages</th></tr>
+<tr><td>Sugar (top 10 producers)</td><td>Punjab, Sindh, Rahim Yar Khan, Badin, Faisalabad</td><td>Water scarcity, mill inefficiency, pricing, farmers' problems</td><td>Jobs, economic and rural development</td><td>Environmental concern, soil degradation</td></tr>
+<tr><td>Cement</td><td>Punjab, KP</td><td>Raw material cost and availability, high energy cost</td><td>Boosts construction; large-scale job creation</td><td>Reliance on non-renewable energy, high production cost, pollution</td></tr>
+<tr><td>Cotton and textiles</td><td>Punjab (Rahim Yar Khan, Faisalabad, Multan, Bahawalpur); Sindh (Sanghar, Hyderabad, Nawabshah)</td><td>Water scarcity, pests, poor working conditions</td><td>Beneficial at all stages; economic development</td><td>Pollution; quality depends on yield</td></tr>
+<tr><td>Fertilizers</td><td>Faisalabad, Sheikhupura, Lahore; Karachi</td><td>Supply–demand imbalance, energy-intensive</td><td>Meets farmers' needs; jobs; supports agriculture</td><td>Water pollution, respiratory and skin problems, biodiversity loss</td></tr>
+<tr><td>Iron and steel</td><td>Karachi, Peshawar, Lahore, Gujranwala</td><td>Power shortage, energy cost, raw material shortage</td><td>Jobs; supplies industry</td><td>Environmental damage; heat hazards for workers</td></tr>
+</table>
+<p>The slides give cotton as about 11% of GDP, about 60% of export earnings, 38% of employment, and Pakistan as the 3rd largest cotton exporter. Fertilizers are listed as about 0.9% of GDP.</p>
+<h3>SMEs and SEZs</h3>
+<ul>
+<li><b>SEZ:</b> a defined area with more favourable economic and regulatory rules, offering tax breaks and customs exemptions to attract investment, boost exports and create jobs.</li>
+<li><b>SME:</b> a small or medium enterprise, defined by employees and turnover; most businesses in the economy and a source of jobs and innovation.</li>
+<li><b>History of SEZs:</b> industrial estates (1960s) and export processing zones (1980s) failed because of poor infrastructure and an unfriendly business environment. The SEZ Act was passed in 2012 and amended in 2016.</li>
+<li><b>Limits on SEZs:</b> complex approval procedures, shortage of skilled labour, financing problems, weak monitoring.</li>
+<li><b>SME Policy 2021 objectives:</b> strengthen the industrial base; reduce regulatory interference; an inspector-less inspection regime; no-objection certificate requirements lifted; tax facilitation; loans up to 10 million rupees at lower interest; a one-page simplified tax return; less paperwork for start-ups.</li>
+</ul>
+<h3>Unemployment and underemployment</h3>
+<ul>
+<li><b>Unemployment:</b> not having a job while actively searching for one and being available to work.</li>
+<li><b>Underemployment:</b> a job that does not match one's skills or qualifications, or part-time work when full-time work is wanted.</li>
+<li><b>Causes:</b> rapid population growth; low economic and industrial growth; an education system that lacks practical skills; insufficient job creation, worsened by instability and corruption; limited access to capital and credit; the energy crisis; rural–urban migration; automation.</li>
+<li><b>Personal effects:</b> financial pressure, limited access to education and health, stress, anxiety and depression. <b>National effects:</b> slower development, higher welfare costs, crime and political instability.</li>
+<li><b>Solutions:</b> skill training and literacy improve employability and productivity, reduce unemployment and underemployment, and drive economic development.</li>
+</ul>
+<h3>Livestock and fish farming (slides)</h3>
+<ul>
+<li><b>Livestock:</b> beneficial for rural areas; supports self-sufficiency and business. Animal husbandry covers selective breeding, nutrition, health care (vaccination and diagnosis) and housing. Challenges: disease control, resources (feed, shelter, water) and product prices.</li>
+<li><b>Sustainable solutions:</b> integrated pest management; rotational grazing; organic farming; renewable energy such as wind and solar; drip irrigation and rainwater harvesting; manure and feed management; farmer education; research.</li>
+<li><b>Fish farming objectives:</b> food security, economic development, employment. Key water measures: water quality, temperature, pH and oxygen levels.</li>
+<li><b>Infrastructure:</b> Gwadar Port, CPEC and the Makran Coastal Highway connect fish to export markets, cold storage and modern machinery, and shorten transport so fish reaches markets fresher.</li>
+<li><b>Challenges:</b> water conditions, disease, lack of technology and marketing, environmental impact, weak port facilities, illiterate fishermen, weak rules. <b>Solutions:</b> seasonal bans, catch limits, port management, educating fishermen, technology, better marketing, disease and pollution control.</li>
+</ul>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Key industries: economic, environmental and social impacts</h3>
+<ul>
+<li><b>Economic:</b> sugar supports rural jobs and allied paper and ethanol production; cement builds roads, bridges and housing and exports to neighbours; fertilizer raises yields and tax revenue; cotton and textiles are a major export earner and employer; iron and steel supports heavy industry.</li>
+<li><b>Environmental:</b> cement and iron emit large amounts of carbon; sugar effluents can pollute rivers; fertilizers cause soil and chemical contamination; textile dyes are a major source of water pollution.</li>
+<li><b>Social:</b> jobs, skills and better living standards in rural and semi-urban areas; schools, housing and clinics near industrial zones; but low wages, poor working conditions and occupational hazards remain.</li>
+</ul>
+<h3>Cottage and large-scale industries</h3>
+<ul>
+<li>Government policy supports cottage industry with credit and marketing, and large-scale industry with incentives and SEZs.</li>
+<li>Cottage industries (carpets, embroidery, pottery) provide rural income, especially for women.</li>
+</ul>
+<h3>Livestock vs fish farming</h3>
+<ul>
+<li><b>Livestock:</b> cattle, buffaloes, sheep, goats and poultry; spread across Punjab, Sindh and Balochistan; depends on land and fodder; contributes about 14% of GDP; challenges are disease control, feed and water, and market access.</li>
+<li><b>Fish farming:</b> breeding fish in ponds, lakes and coastal waters; common in Sindh and coastal Balochistan; depends on water quality; provides cheap protein and exports; challenges are water management, disease, and weak preservation and marketing.</li>
+<li><b>Food security:</b> fish farming reduces dependence on imported food by increasing local protein production.</li>
+</ul>
+<h3>Infrastructure and the fishing industry</h3>
+<ul>
+<li>Gwadar Port, CPEC and the Makran Coastal Highway improve access to markets, cold chains and export routes for fishers (pg 121–122).</li>
+</ul>
 </div>
-<span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 text-xs font-semibold">Closing 6 PM</span>
-</div>
-<p class="text-sm text-ink-soft mb-4">Comprehensive primary care services, routine checkups, and chronic care management.</p>
-<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
-<p>📍 408 Oakridge Lane</p>
-<p>⏱️ Appointments Available Today</p>
-</div>
-<button class="w-full py-2.5 border border-teal text-teal font-semibold rounded-xl text-sm hover:bg-teal hover:text-white transition-colors">Schedule Appointment</button>
-</div>
+</details>
 
-<div class="bg-white p-6 rounded-2xl border border-line card-shadow">
-<div class="flex justify-between items-start mb-4">
-<div>
-<span class="text-xs font-mono text-rose-600 font-semibold">3.2 MILES AWAY</span>
-<h3 class="font-display text-xl text-ink font-semibold mt-1">St. Jude Medical Center</h3>
+<details class="card">
+<summary>Unit 07 · National Integration &amp; Social Cohesion</summary>
+<div class="in">
+<table>
+<tr><th>Term</th><th>Definition</th></tr>
+<tr><td><b>Society</b></td><td>Individuals interacting in a geographic or social setting, sharing culture, values and institutions.</td></tr>
+<tr><td><b>Community</b></td><td>A smaller, more intimate group within society; members interact more directly and frequently.</td></tr>
+<tr><td><b>State</b></td><td>A geographically defined political entity with a steady population, a government, defined borders and the capacity to interact with other states.</td></tr>
+</table>
+<ul>
+<li><b>Civic role:</b> voting, volunteering and community work build a democratic society and reduce conflict.</li>
+<li><b>Barriers:</b> economic hardship, discrimination, lack of political representation, and poor infrastructure in remote areas.</li>
+<li><b>Education:</b> Article 25-A guarantees free, compulsory education for children aged <b>5 to 16</b>.</li>
+<li><b>Minorities:</b> Hindu Marriage Act 2017 and Sikh Marriage Act 2018 protect minority rights.</li>
+<li><b>Quaid-e-Azam (11 Aug 1947):</b> religion or caste "has nothing to do with the business of the State."</li>
+<li><b>Welfare state:</b> equal opportunity, reduced inequality and a safety net; <b>Article 37</b> sets out state responsibilities.</li>
+</ul>
+<div class="callout">Challenges to unity: ethnic and sectarian divisions, political instability and corruption, economic inequality, external threats, social exclusion, and extremism.</div>
+<h2 style="margin:18px 0 4px">Model answers</h2>
+<h3>Individuals and the state</h3>
+<ul>
+<li><b>In society:</b> teachers, doctors and social workers spread education and health; volunteers in floods and earthquakes build unity.</li>
+<li><b>In community:</b> cleanliness drives, blood donation camps and tree plantation; rural farmers adopting modern techniques or promoting girls' education.</li>
+<li><b>In the state:</b> leaders like Quaid-e-Azam and Allama Iqbal inspired independence; professionals in science and education strengthen Pakistan's image.</li>
+</ul>
+<h3>Constraints and measures</h3>
+<table>
+<tr><th>Challenge</th><th>Measure</th></tr>
+<tr><td>Economic and social barriers (money, time, low education)</td><td>Quality civic education; Article 25-A; economic empowerment and skills training</td></tr>
+<tr><td>Discrimination on class, gender, religion or language</td><td>Enforce anti-discrimination laws; celebrate diversity</td></tr>
+<tr><td>Lack of representation and political apathy</td><td>Good governance, accountability and open institutions</td></tr>
+<tr><td>Remote areas and poor infrastructure</td><td>Better roads, transport and communication</td></tr>
+</table>
+<h3>Minorities' contributions (examples from the slides)</h3>
+<ul>
+<li><b>Business:</b> Byram Avari, Ardeshir Cowasjee, Seth Edulji Dinshaw (Parsi industrialists and philanthropists).</li>
+<li><b>Education and healthcare:</b> Deena M. Mistri (BVS Parsi High School, Karachi); Bishop Anthony Theodore Lobo.</li>
+<li><b>Public service and law:</b> Justice Rana Bhagwan Das (Acting Chief Justice); Group Captain Cecil Chaudhry (fighter pilot, Sitara-e-Jurat); Justice Dorab Patel (human rights).</li>
+<li><b>Sports:</b> Wallis Mathias, first non-Muslim Test cricketer; Anil Dalpat, first Hindu Test cricketer; Ronnie Gardner, goalkeeper in Pakistan's 1960 Olympic hockey gold.</li>
+</ul>
+<h3>Quaid's vision</h3>
+<ul>
+<li>Peace and harmony; religious freedom and minority inclusion; tolerance and mutual understanding; justice, equality and human dignity. His 11 August 1947 speech: religion or caste "has nothing to do with the business of the State."</li>
+</ul>
+<h3>Welfare state</h3>
+<ul>
+<li><b>Concept:</b> prioritises well-being, equal opportunity, equitable distribution and social justice; reduces inequality by gender, religion and class; uses equity, not just equality.</li>
+<li><b>Roles:</b> the <b>state</b> sets constitutional policy (Article 25, Articles 21 and 36 for minorities); the <b>government</b> legislates and runs programmes (BISP, Sehat Sahulat, the Hindu, Sikh and Christian marriage laws); <b>society</b> acts through NGOs such as HRCP and the Edhi Foundation.</li>
+</ul>
+<h3>Centripetal and centrifugal forces</h3>
+<ul>
+<li><b>Centripetal (unite):</b> national language, shared heroes, religion, nationalism, celebrating differences.</li>
+<li><b>Centrifugal (divide):</b> regionalism, sectarianism, unequal wealth distribution.</li>
+</ul>
+<h3>Policies on gender, religion and class</h3>
+<ul>
+<li><b>Gender:</b> Articles 25 and 34; National Policy for Women (2002); National Gender Policy Framework (2022); reserved seats for women.</li>
+<li><b>Religion:</b> Article 20; reserved minority seats; National Minorities Day (11 August); Ministry for Religious Affairs and Interfaith Harmony.</li>
+<li><b>Class:</b> BISP; Ehsaas Programme (2019); Sehat Sahulat; Zakat and Ushr.</li>
+<li><b>Effectiveness:</b> progress in representation and poverty reduction, but cultural barriers, corruption, poor targeting and sectarianism limit results.</li>
+</ul>
 </div>
-<span class="px-2.5 py-1 rounded bg-rose-50 text-rose-700 text-xs font-semibold">24/7 ER</span>
+</details>
+
+<details class="card">
+<summary>Unit 08 · Recreation &amp; Tourism</summary>
+<div class="in">
+<ul>
+<li><b>Tourism:</b> visiting a place outside one's usual surroundings for leisure, business, education or religion.</li>
+<li><b>Types:</b> sightseeing, cultural, adventure, eco-tourism, beach, business and religious tourism.</li>
+<li><b>Heritage sites:</b> <b>Mohenjo-daro</b> (Indus Valley, Sindh); <b>Mehrgarh</b> (Neolithic, Balochistan); <b>Taxila</b> (Gandhara-era sculptures); <b>Lahore Fort</b> and <b>Shalimar Gardens</b> (Mughal, UNESCO); <b>Rohtas Fort</b> (Sher Shah Suri); <b>Takht-i-Bahi</b> (Buddhist monastery).</li>
+<li><b>Religious sites:</b> <b>Katas Raj</b> (Hindu temples), <b>Kartarpur Corridor</b> and <b>Gurdwara Panja Sahib</b> (Sikh pilgrimage).</li>
+<li><b>Challenges:</b> weak infrastructure, security concerns, complicated visa processes, environmental damage, poor promotion.</li>
+</ul>
 </div>
-<p class="text-sm text-ink-soft mb-4">Full emergency care services equipped for severe medical crises and trauma.</p>
-<div class="text-xs text-ink-soft space-y-1 mb-6 font-mono">
-<p>📍 800 Medical Center Dr</p>
-<p>⏱️ Level 1 Emergency Services</p>
+</details>
+
+<details class="card">
+<summary>Unit 09 · Constitutional Development</summary>
+<div class="in">
+<table>
+<tr><th>Constitution / step</th><th>Key points</th></tr>
+<tr><td>Objective Resolution (1949)</td><td>First real step toward constitution-making; sovereignty belongs to Allah, with democracy, equality, tolerance and minority rights as guiding principles (pg 163)</td></tr>
+<tr><td>1956 Constitution</td><td>Parliamentary system with a unicameral National Assembly; Urdu and Bengali as official languages; <b>abrogated by Iskander Mirza</b> in 1958</td></tr>
+<tr><td>1962 Constitution</td><td>Presidential system under Ayub Khan; president chosen indirectly by the Basic Democrats</td></tr>
+<tr><td>1973 Constitution</td><td>Consensus document, <b>passed unanimously</b>; parliamentary system with a bicameral parliament (National Assembly and Senate); federal structure; Article 6 makes abrogation high treason</td></tr>
+</table>
+<h3>Amendments and institutions</h3>
+<ul>
+<li><b>8th Amendment (1985):</b> Zia added Article 58(2)(b), letting the president dissolve the National Assembly.</li>
+<li><b>13th Amendment (1997):</b> removed the president's power under Article 58(2)(b).</li>
+<li><b>18th Amendment (2010):</b> more provincial autonomy; the concurrent list was abolished and residuary powers passed to provinces.</li>
+<li><b>25th Amendment (2018):</b> merged FATA into Khyber Pakhtunkhwa.</li>
+<li><b>Council of Common Interest (CCI, Article 153):</b> handles federal–provincial disputes on shared interests.</li>
+<li><b>National Finance Commission (NFC):</b> divides the federal divisible pool; the 7th NFC Award (2010) gave provinces about 56%.</li>
+<li><b>Economic Coordination Committee (ECC):</b> a cabinet committee that coordinates economic policy.</li>
+<li><b>Election Commission of Pakistan (ECP, Articles 218–219):</b> conducts and supervises elections and maintains electoral rolls.</li>
+</ul>
+<div class="callout"><b>Women and minorities:</b> equal rights for women and minorities are part of building a culture of peace (pg 170–171).</div>
 </div>
-<button class="w-full py-2.5 bg-ink text-white font-semibold rounded-xl text-sm hover:bg-[var(--teal-deep)] transition-colors">Get Directions</button>
+</details>
+
+<details class="card">
+<summary>Unit 10 · Rights and Responsibilities</summary>
+<div class="in">
+<ul>
+<li><b>Universal Declaration of Human Rights:</b> adopted by the UN General Assembly on <b>10 Dec 1948</b>.</li>
+<li><b>Child:</b> any person under <b>18</b> (UN Convention on the Rights of the Child).</li>
+<li><b>Child labour:</b> ILO Convention <b>182</b> defines the worst forms; Recommendation 190 (Article 3) covers hazardous work.</li>
+<li><b>Constitution:</b> Article 20 (religious freedom); Article 25 (equality before law); Article 25-A (free compulsory education, ages 5–16); fundamental rights in the 1973 constitution.</li>
+<li><b>Women's laws:</b> Protection Against Harassment of Women at the Workplace Act (2010); Domestic Violence Acts in several provinces.</li>
+<li><b>Minority laws:</b> Hindu Marriage Act 2017; Sikh Marriage Act 2018; Christian Marriage and Divorce Act 2019.</li>
+<li><b>Transgender Persons Act (2018):</b> recognises transgender people's rights; challenges include stigma, jobs and access to services.</li>
+<li><b>UN 2030 Agenda:</b> 17 Sustainable Development Goals.</li>
+<li><b>Civic duties:</b> obey the law, pay taxes, vote, respect others' rights, protect the environment (pg 179).</li>
+<li><b>UNICEF:</b> protects child rights; improves child health (vaccination, polio); promotes education; gives emergency aid; protects children from exploitation; supports safe water and sanitation.</li>
+<li><b>UN Women:</b> promotes gender equality and women's empowerment (pg 189).</li>
+<li><b>Child heroes:</b> Arfa Karim, a computer genius who became the youngest Microsoft Certified Professional at age 9; Aitzaz Hasan, who lost his life stopping a suicide bomber at his school.</li>
+</ul>
 </div>
+</details>
+
+<details class="card">
+<summary>Unit 11 · Foreign Policy of Pakistan</summary>
+<div class="in">
+<ul>
+<li><b>Foreign policy:</b> the goals and strategy a state pursues in its relations with other states to protect its interests (pg 199).</li>
+<li><b>Determinants:</b> geography, history and ideology, economy, military strength, domestic politics and the international environment (any five, pg 199–200).</li>
+<li><b>Importance:</b> protects national interests, maintains peaceful relations, promotes trade, ensures security through alliances, and enables cooperation through bodies such as the UN.</li>
+<li><b>Kashmir conflict:</b> the main India–Pakistan dispute. Three actors: India (administers J&amp;K), Pakistan (administers AJK and Gilgit-Baltistan), China (Aksai Chin). Resolving it would bring regional peace, reduce nuclear risk, protect human rights and open trade. UN Resolution 47 (1948) calls for a plebiscite.</li>
+<li><b>Pakistan–US relations before 9/11:</b> the Pressler Amendment (1990) cut aid over nuclear concerns, and 28 F-16s already paid for were not delivered; the 1998 nuclear tests brought Glenn and Symington sanctions; the 1999 coup brought further isolation.</li>
+<li><b>After 9/11:</b> Pakistan joined the US War on Terror as a front-line ally, with major socio-economic effects.</li>
+<li><b>Pakistan–UAE:</b> Pakistan was the first to recognise the UAE (1971); Pakistan trains UAE forces; about 1.8 million Pakistanis live in the UAE and send over $7 billion a year in remittances; the UAE-PAP (2011) funds schools, hospitals and water schemes.</li>
+<li><b>SAARC:</b> founded in December 1985, headquartered in Kathmandu, 8 members. SAFTA aims to cut trade barriers. For Pakistan, SAARC means market access, transit revenue, energy cooperation and joint action on terrorism and climate.</li>
+<li><b>Central Asia and Pakistan:</b> Pakistan offers the shortest warm-water route to the sea (Karachi and Gwadar), year-round trade, and projects such as TAPI (gas) and CASA-1000 (power). CPEC links Central Asia to China.</li>
+<li><b>CASA-1000:</b> transmits 1,300 MW of surplus summer hydropower from Kyrgyzstan and Tajikistan to Pakistan and Afghanistan (May–September).</li>
+<li><b>ECO:</b> a 10-member bloc (Pakistan, Iran, Turkey, Afghanistan and the Central Asian republics) aiming at trade liberalisation, a common market, corridors such as the Islamabad–Tehran–Istanbul link, energy trade and tourism (Lahore is Tourism Capital for 2027).</li>
+<li><b>Why the UN has not solved Kashmir:</b> no enforcement power; India prefers bilateral talks (Simla Agreement 1972); both sides see Kashmir as vital; conflicts such as Kargil (1999) eroded trust; global priorities shifted after 9/11.</li>
+<li><b>UN and Afghanistan:</b> Geneva Accords (1988) on Soviet withdrawal; UNAMA (2002–2021) supported state building; WFP, WHO, UNICEF and UNDP provide humanitarian help; UNHCR and IOM manage returnees from Pakistan and Iran.</li>
+</ul>
 </div>
+</details>
+
+<details class="card">
+<summary>Unit 12 · Pakistan and International Organizations</summary>
+<div class="in">
+<table>
+<tr><th>Organisation</th><th>Key facts</th></tr>
+<tr><td>UN</td><td>Main aim: international peace and security; six principal organs; OHCHR handles human rights</td></tr>
+<tr><td>UNESCO</td><td>Education, science and culture</td></tr>
+<tr><td>IMF</td><td>Supports economic stability and development; Pakistan joined on 11 July 1950 and first sought a bailout in 1958</td></tr>
+<tr><td>RCD / ECO</td><td>RCD founded in 1964 by Iran, Turkey and Pakistan; re-established as ECO in 1985 (HQ Tehran)</td></tr>
+<tr><td>SCO</td><td>Pakistan's role is covered in pg 228–229 of the textbook</td></tr>
+<tr><td>OIC</td><td>Founded 25 Sep 1969 after the arson attack on Al-Aqsa Mosque; HQ Jeddah; second-largest intergovernmental organisation after the UN; IsDB, COMSTECH (Islamabad) and IRCICA</td></tr>
+</table>
+<ul>
+<li><b>Global monetary institutions:</b> bring loans and reforms (positive) but also conditions, austerity and debt dependence (negative) (pg 231).</li>
+<li><b>Why Pakistan depends on the IMF:</b> persistent budget deficit, balance-of-payments crises, low tax collection, rising external debt, narrow exports, political instability, and energy and circular-debt problems.</li>
+<li><b>OIC challenges:</b> no enforcement power, internal rivalries, and national interests placed above collective unity.</li>
+</ul>
 </div>
-</section>
+</details>
+
+<details class="card" open>
+<summary>Flashcards (click the card to flip)</summary>
+<div class="in">
+<div class="flash" id="flash" title="Click to flip"></div>
+<div class="row">
+  <button class="btn" id="prev">← Prev</button>
+  <span class="mono" id="fcCount"></span>
+  <button class="btn" id="next">Next →</button>
+</div>
+<div class="row">
+  <button class="btn" id="got">Got it</button>
+  <button class="btn" id="review">Needs review</button>
+  <button class="btn" id="onlyMissed">Review missed only: Off</button>
+</div>
+<div class="prog" id="prog"></div>
+</div>
+</details>
+
+<details class="card" open>
+<summary>Quiz</summary>
+<div class="in">
+<div id="qBox"></div>
+<div class="score" id="score"></div>
+<button class="btn" id="restart" style="display:none;margin-top:10px">Restart</button>
+</div>
+</details>
+
+<details class="card">
+<summary>Explain it without looking</summary>
+<div class="in">
+<ul>
+<li>Why did Sir Syed's Aligarh Movement stress Western education and loyalty to the British?</li>
+<li>How did the Lahore Resolution differ from the Cabinet Mission Plan?</li>
+<li>What were the causes of political instability between 1951 and 1958?</li>
+<li>Why did Bhutto's 1973 constitution matter compared with earlier constitutions?</li>
+<li>Compare the three types of minerals and their energy uses.</li>
+<li>What makes mangroves important for climate change?</li>
+<li>What are the main challenges to national unity in Unit 07?</li>
+</ul>
+</div>
+</details>
 </main>
 
-<footer class="bg-ink text-white py-12 border-t border-line/10">
-<div class="max-w-7xl mx-auto px-5 sm:px-8 text-center sm:text-left flex flex-col sm:flex-row justify-between items-center gap-6">
-<div>
-<span class="font-display font-semibold text-xl tracking-tight">SmartHealth Portal</span>
-<p class="text-xs text-white/60 mt-1">Providing safe, intelligent medical guidance when you need it most.</p>
-</div>
-<div class="text-xs text-white/40 max-w-md text-center sm:text-right">
-Disclaimer: SmartHealth is an informational tool and does not provide formal medical diagnosis or treatment. In case of emergency, call 911 immediately.
-</div>
-</div>
-</footer>
-
 <script>
-const SYMPTOMS = [
-  "Headache", "Fever", "Cough", "Sore Throat", 
-  "Fatigue", "Nausea", "Dizziness", "Joint Pain"
+const FLASH=[
+{q:"Which sector is concentrated in Karachi and home to Pakistan Steel Mills?",a:"Iron and steel"},
+{q:"What is a community?",a:"A smaller, more intimate group within a society, whose members interact frequently and directly"},
+{q:"Unemployment in Pakistan in 2024 was approximately?",a:"About 8%"},
+{q:"What does Article 25-A guarantee?",a:"Free and compulsory education for children aged 5 to 16"},
+{q:"What did Gwadar's Makran Coastal Highway do to Karachi–Gwadar travel?",a:"Cut it from about 48 hours to about 7 hours"},
+{q:"Which Mughal-era UNESCO site was built in 1641 by Shah Jahan?",a:"Shalimar Gardens, Lahore"},
+{q:"What is a Special Economic Zone (SEZ)?",a:"An area with infrastructure (transport, power, water, waste treatment) built to attract investment and jobs"},
+{q:"Which Neolithic site in Balochistan dates to about 7000 to 2500 BCE?",a:"Mehrgarh"},
+{q:"When was the Lahore Resolution passed?",a:"22 to 24 March 1940, at Minto Park, Lahore"},
+{q:"Who presented the Lahore Resolution?",a:"A.K. Fazlul Haq"},
+{q:"What is the Two-Nation Theory?",a:"Muslims are a distinct nation with their own religion, culture and way of life, so they need a separate homeland"},
+{q:"Which war began on 6 September 1965?",a:"Indo-Pakistani War of 1965"},
+{q:"Which constitution was unanimously passed in 1973?",a:"The 1973 constitution (Bhutto government)"},
+{q:"Which mountain range contains K2?",a:"The Karakoram range"},
+{q:"What share of Pakistan's land is forest cover (2024)?",a:"About 5%"},
+{q:"Which mangrove species are the main ones in Pakistan?",a:"Avicennia and Rhizophora"},
+{q:"What is the Sui gas field known for?",a:"The largest gas field in Pakistan, in Balochistan"},
+{q:"Which unit's NDMA coordinates national disaster response?",a:"Unit 03 (NDMA through the NEOC)"},
+{q:"Which amendment removed the president's power under Article 58(2)(b)?",a:"The 13th Amendment (1997)"},
+{q:"Who abrogated the 1956 constitution?",a:"Iskander Mirza (1958)"},
+{q:"Which constitution was passed unanimously?",a:"The 1973 constitution"},
+{q:"Which amendment gave residuary powers to the provinces?",a:"The 18th Amendment (2010)"},
+{q:"What is the Council of Common Interest (CCI) for?",a:"Resolving federal–provincial disputes on common interests (Article 153)"},
+{q:"On what date was the Universal Declaration of Human Rights adopted?",a:"10 December 1948"},
+{q:"Under the UN Convention on the Rights of the Child, what age defines a child?",a:"Under 18"},
+{q:"Which ILO convention covers the worst forms of child labour?",a:"Convention 182"},
+{q:"When was SAARC founded and where is its headquarters?",a:"December 1985, Kathmandu, Nepal"},
+{q:"When was the Pressler Amendment's effect on Pakistan felt?",a:"October 1990, when aid was cut off"},
+{q:"What is the main aim of SAFTA?",a:"Reduce customs duties and trade barriers among SAARC states"},
+{q:"What is CASA-1000?",a:"A project transmitting 1,300 MW of summer hydropower from Central Asia to Pakistan and Afghanistan"},
+{q:"What was the Islamabad-Tehran-Istanbul (ITI) link?",a:"A rail and road corridor under ECO to move goods from Pakistan to Europe by land"},
+{q:"When and why was the OIC founded?",a:"25 September 1969, after the arson attack on Al-Aqsa Mosque"},
+{q:"Who is the Miyawaki technique named after?",a:"Japanese botanist Akira Miyawaki"},
+{q:"What is a centrifugal force in a state?",a:"A factor that divides and weakens the state, such as regionalism or sectarianism"},
+{q:"What is the difference between metallic and non-metallic minerals?",a:"Metallic minerals have a metallic appearance or properties; non-metallic minerals do not and contain no metal elements"},
+{q:"Which mineral is used in car batteries and bullets?",a:"Lead"},
+{q:"Where is Pakistan's first nuclear power plant?",a:"KANUPP, Karachi (1971), controlled by the PAEC"},
+{q:"Why is uranium classed as non-renewable?",a:"It cannot be regenerated once used"},
+{q:"Which renewable energy source uses the Jhampir and Gharo-Keti Bandar corridor?",a:"Wind energy"},
+{q:"What is a Special Economic Zone (SEZ)?",a:"A defined area with more favourable economic and regulatory rules to attract investment and create jobs"},
+{q:"When was the SEZ Act passed in Pakistan?",a:"2012, amended in 2016"},
+{q:"What is underemployment?",a:"Working in a job that does not match one's skills, or part-time work when full-time work is wanted"},
+{q:"What is rotational grazing?",a:"Dividing grazing land into sections and moving animals from one to the next so grass can regrow"},
+{q:"What is the main cause of pollution from textile industries?",a:"Dyes and chemicals used in processing"}
+];
+const QUIZ=[
+{q:"Pakistan's coastline on the Arabian Sea is about:",o:["500 km","1,050 km","2,000 km"],a:1,e:"The fishing industry is based on a 1,050 km coastline."},
+{q:"Which is NOT a feature of a state?",o:["Defined borders","A government","Shared hobbies"],a:2,e:"Shared hobbies define a community, while a state needs borders, a government and a population."},
+{q:"Which Act protects Sikh marriage rights?",o:["Hindu Marriage Act 2017","Sikh Marriage Act 2018","Article 37 (2018)"],a:1,e:"The Sikh Marriage Act 2018 is one of the minority laws listed in the text."},
+{q:"Which programme supports poor families through cash transfers?",o:["BISP","SME Policy 2021","Makran Highway"],a:0,e:"The Benazir Income Support Programme (BISP) is one of the largest social safety net programmes in South Asia."},
+{q:"Mohenjo-daro belongs to which civilisation?",o:["Mughal","Indus Valley","Gandhara"],a:1,e:"Mohenjo-daro is a UNESCO site from the Indus Valley Civilization, known for planned cities and drainage."},
+{q:"Which event came first?",o:["Lahore Resolution","Cabinet Mission Plan","Cripps Mission"],a:0,e:"Lahore Resolution (1940), then Cripps Mission (1942), then Cabinet Mission (1946)."},
+{q:"Who was the first president of the Constituent Assembly?",o:["Liaquat Ali Khan","Quaid-i-Azam","Iskander Mirza"],a:1,e:"Quaid-i-Azam was elected on 11 August 1947."},
+{q:"Which is the largest natural gas field in Pakistan?",o:["Sui (Balochistan)","Khewra (Punjab)","Thar (Sindh)"],a:0,e:"The Sui gas field in Balochistan is the largest and accounts for a large share of gas production."},
+{q:"The Thar coalfield is famous for:",o:["Rock salt","Lignite coal","Emeralds"],a:1,e:"Thar has one of the largest lignite reserves in the world."},
+{q:"Which dam is in the list of major hydroelectric projects?",o:["Tarbela","Khewra","Chashma"],a:0,e:"Tarbela, Mangla, Warsak and Ghazi Barotha are the main hydro projects named in Unit 05."},
+{q:"Which amendment abolished the president's power under Article 58(2)(b)?",o:["8th Amendment","13th Amendment","18th Amendment"],a:1,e:"The 13th Amendment (1997) removed the power the 8th Amendment had added."},
+{q:"Which constitution made Urdu and Bengali official languages?",o:["1956 Constitution","1962 Constitution","1973 Constitution"],a:0,e:"The 1956 constitution named Urdu and Bengali as official languages."},
+{q:"Where is the headquarters of the OIC?",o:["Tehran","Jeddah","Istanbul"],a:1,e:"The OIC was founded in 1969 and is headquartered in Jeddah, Saudi Arabia."},
+{q:"When was SAARC established?",o:["December 1983","December 1985","December 1990"],a:1,e:"SAARC was established in December 1985 with headquarters in Kathmandu."},
+{q:"How many principal organs does the UN have?",o:["4","6","8"],a:1,e:"The UN has six principal organs."},
+{q:"In what year did Pakistan join the IMF?",o:["1947","1950","1958"],a:1,e:"Pakistan joined the IMF on 11 July 1950; it first sought a bailout in 1958."},
+{q:"What is Pakistan's first nuclear power plant?",o:["Tarbela","KANUPP (Karachi, 1971)","Mangla"],a:1,e:"KANUPP in Karachi, set up in 1971, was Pakistan's first nuclear power plant."},
+{q:"Which mineral is mined at Saindak and Reko Diq?",o:["Coal","Copper and gold","Marble"],a:1,e:"Saindak and Reko Diq in Balochistan are known for copper and gold."},
+{q:"Which industry does the slides list among the top 10 largest producers?",o:["Sugar","Steel","Fertilizer"],a:0,e:"The slides list sugar as one of the top 10 largest producers."},
+{q:"Which is an example of a renewable energy source?",o:["Natural gas","Uranium","Hydroelectric power"],a:2,e:"Hydroelectric power is renewable; gas, oil and uranium are not."},
+{q:"What does SME Policy 2021 aim to reduce?",o:["Regulatory interference","Exports","Education"],a:0,e:"SME Policy 2021 aims to reduce regulatory interference and simplify procedures."}
 ];
 
-let selectedSymptoms = new Set();
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+$('themeBtn').onclick=()=>{const dark=matchMedia('(prefers-color-scheme:dark)').matches;const cur=root.dataset.theme||(dark?'dark':'light');root.dataset.theme=cur==='dark'?'light':'dark';};
+$('recallBtn').onclick=e=>{const on=document.body.classList.toggle('recall');e.target.classList.toggle('on',on);e.target.textContent='Active Recall: '+(on?'On':'Off');};
+document.body.addEventListener('click',e=>{if(document.body.classList.contains('recall')){const t=e.target.closest('b,strong');if(t)t.classList.toggle('peek');}});
 
-function initChips() {
-  const heroRow = document.getElementById("hero-chip-row");
-  const checkerRow = document.getElementById("checker-chip-row");
+/* Flashcards with self-rating and missed-only mode */
+let deck=FLASH.map((c,i)=>i), pos=0, flipped=false, missed=new Set(), got=new Set(), onlyMissed=false;
+const flash=$('flash');
+function rebuild(){deck=FLASH.map((c,i)=>i).filter(i=>!onlyMissed||missed.has(i));if(!deck.length){deck=FLASH.map((c,i)=>i);}pos=0;flipped=false;showCard();}
+function showCard(){
+  const idx=deck[pos];
+  flash.textContent=flipped?FLASH[idx].a:FLASH[idx].q;
+  flash.classList.toggle('back',flipped);
+  $('fcCount').textContent=(pos+1)+' / '+deck.length;
+  $('prev').disabled=pos===0;$('next').disabled=pos===deck.length-1;
+  $('prog').textContent='Got it: '+got.size+' / '+FLASH.length+'  ·  Needs review: '+missed.size;
+}
+flash.onclick=()=>{flipped=!flipped;showCard();};
+$('prev').onclick=()=>{if(pos>0){pos--;flipped=false;showCard();}};
+$('next').onclick=()=>{if(pos<deck.length-1){pos++;flipped=false;showCard();}};
+$('got').onclick=()=>{const i=deck[pos];got.add(i);missed.delete(i);if(pos<deck.length-1){pos++;flipped=false;}showCard();};
+$('review').onclick=()=>{const i=deck[pos];missed.add(i);got.delete(i);if(pos<deck.length-1){pos++;flipped=false;}showCard();};
+$('onlyMissed').onclick=e=>{onlyMissed=!onlyMissed;e.target.textContent='Review missed only: '+(onlyMissed?'On':'Off');rebuild();};
+showCard();
 
-  SYMPTOMS.forEach(symptom => {
-    // Hero Chip
-    const heroBtn = document.createElement("button");
-    heroBtn.className = "chip px-3 py-1.5 rounded-full border border-line text-xs font-medium text-ink bg-paper";
-    heroBtn.setAttribute("aria-pressed", "false");
-    heroBtn.textContent = symptom;
-    heroBtn.onclick = () => toggleSymptom(symptom);
-    heroRow.appendChild(heroBtn);
-
-    // Checker Chip
-    const checkerBtn = document.createElement("button");
-    checkerBtn.className = "chip px-3.5 py-2 rounded-full border border-line text-xs font-medium text-ink bg-paper";
-    checkerBtn.setAttribute("aria-pressed", "false");
-    checkerBtn.textContent = symptom;
-    checkerBtn.onclick = () => toggleSymptom(symptom);
-    checkerRow.appendChild(checkerBtn);
+/* Quiz */
+let qi=0,correct=0;
+function renderQ(){
+  const box=$('qBox');box.innerHTML='';
+  const item=QUIZ[qi];
+  const q=document.createElement('div');q.innerHTML='<b>'+(qi+1)+'.</b> '+item.q;box.appendChild(q);
+  const exp=document.createElement('div');exp.className='exp';
+  item.o.forEach((txt,i)=>{
+    const b=document.createElement('button');b.className='opt';b.textContent=txt;
+    b.onclick=()=>{
+      [...box.querySelectorAll('.opt')].forEach(x=>x.disabled=true);
+      if(i===item.a){b.classList.add('ok');correct++;}else{b.classList.add('no');box.querySelectorAll('.opt')[item.a].classList.add('ok');}
+      exp.textContent=item.e;
+      const nx=document.createElement('button');nx.className='btn';nx.style.marginTop='10px';
+      nx.textContent=qi<QUIZ.length-1?'Next question':'See score';
+      nx.onclick=()=>{qi++;qi<QUIZ.length?renderQ():showScore();};
+      box.appendChild(nx);
+    };
+    box.appendChild(b);
   });
+  box.appendChild(exp);
 }
-
-function toggleSymptom(symptom) {
-  if (selectedSymptoms.has(symptom)) {
-    selectedSymptoms.delete(symptom);
-  } else {
-    selectedSymptoms.add(symptom);
-  }
-  updateUI();
+function showScore(){
+  $('qBox').innerHTML='';
+  $('score').textContent='Score: '+correct+' / '+QUIZ.length;
+  const r=$('restart');r.style.display='inline-block';
+  r.onclick=()=>{qi=0;correct=0;$('score').textContent='';r.style.display='none';renderQ();};
 }
+renderQ();
+</script>
 
-function updateUI() {
-  // Update chip presses
-  document.querySelectorAll("#hero-chip-row .chip, #checker-chip-row .chip").forEach(btn => {
-    const isSelected = selectedSymptoms.has(btn.textContent.trim());
-    btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+<script>
+/* Schematic map of Pakistan. x=(lon-60)*23.5, y=(40-lat)*27.4. Outline uses boundary data; pin positions are approximate. */
+const PAK_OUTLINE=66;
+const CATS={city:'Cities & towns',hist:'History & heritage',relig:'Religious sites',nature:'Mountains, forests & rivers',mineral:'Minerals & gems',energy:'Energy & power',industry:'Industry',transport:'Ports, passes & corridors',event:'Historic events & disputes'};
+const CAT_COLOR={city:'#1d4ed8',hist:'#92400e',relig:'#be185d',nature:'#15803d',mineral:'#b45309',energy:'#dc2626',industry:'#475569',transport:'#0d9488',event:'#7c3aed'};
+const PINS=[
+{n:"Islamabad",c:'city',lat:33.68,lon:73.05,i:"Federal capital, planned in zones at about 540 m. Home to central state institutions and COMSTECH."},
+{n:"Rawalpindi",c:'city',lat:33.6,lon:73.05,i:"Where Liaquat Ali Khan was assassinated in 1951. Gateway to Murree and the north."},
+{n:"Lahore",c:'city',lat:31.55,lon:74.35,i:"Industrial hub with Minar-e-Pakistan and Allama Iqbal airport. The Lahore Resolution was passed at Minto Park here in 1940."},
+{n:"Karachi",c:'city',lat:24.86,lon:67.01,i:"Most populous city, known as the \"City of Lights\". Home to Pakistan Steel Mills, KANUPP and the main port."},
+{n:"Peshawar",c:'city',lat:34.0,lon:71.58,i:"Gateway to the Khyber Pass. Islamia College is here."},
+{n:"Quetta",c:'city',lat:30.18,lon:67.0,i:"Capital of Balochistan at 1,680 m, with the Bolan Pass nearby. Hit by a major earthquake in 1935."},
+{n:"Muzaffarabad",c:'city',lat:34.37,lon:73.47,i:"Capital of Azad Kashmir, 138 km from Islamabad, at the confluence of the Jhelum and Neelum rivers."},
+{n:"Gilgit",c:'city',lat:35.92,lon:74.31,i:"Gateway city of Gilgit-Baltistan on the Karakoram Highway. Known for granite."},
+{n:"Skardu",c:'city',lat:35.3,lon:75.63,i:"Gateway to adventure tourism and the Deosai plains. Locals work as porters and guides."},
+{n:"Hasan Abdal",c:'city',lat:33.8,lon:72.68,i:"Southern end of the Karakoram Highway, linking to Kashgar. Home to Gurdwara Panja Sahib."},
+{n:"Larkana",c:'city',lat:27.56,lon:68.21,i:"Town in Sindh near the Mohenjo-daro site."},
+{n:"Sahiwal",c:'city',lat:30.66,lon:73.1,i:"Harappa lies about 25 km north of Sahiwal."},
+{n:"Faisalabad",c:'industry',lat:31.42,lon:73.08,i:"Major centre for textiles, sugar and fertilizer. Changa Manga forest is nearby."},
+{n:"Multan",c:'industry',lat:30.2,lon:71.47,i:"Cotton and textile centre in southern Punjab."},
+{n:"Hyderabad (Sindh)",c:'industry',lat:25.4,lon:68.37,i:"Cotton and textile centre in Sindh."},
+{n:"Chitral",c:'nature',lat:35.85,lon:71.79,i:"Alpine forests at 4,000–4,500 m, with softwood, deodar and kail. Also known for granite."},
+{n:"Swat Valley",c:'nature',lat:35.22,lon:72.43,i:"Scenic valley with the Billion Tree Tsunami project. Known for marble and emeralds. Suffered erosion after deforestation."},
+{n:"Murree",c:'nature',lat:33.9,lon:73.39,i:"Hill station in the coniferous forest zone (1,000–4,000 m). Scenic tourist town."},
+{n:"Naran",c:'nature',lat:34.9,lon:73.65,i:"Valley resort in the Kaghan area with wellness and nature tourism."},
+{n:"Kaghan Valley",c:'nature',lat:34.8,lon:73.5,i:"Scenic valley where forest cover supports tourism."},
+{n:"Abbottabad",c:'nature',lat:34.15,lon:73.22,i:"Town in the coniferous forest zone of Hazara."},
+{n:"Mansehra",c:'nature',lat:34.33,lon:73.2,i:"Town in the coniferous forest zone of Hazara."},
+{n:"Hunza Valley",c:'nature',lat:36.3,lon:74.65,i:"Valley known for rubies and eco-tourism, with mountains above 8,000 m nearby."},
+{n:"Deosai National Park",c:'nature',lat:35.0,lon:75.4,i:"High-altitude plateau national park. Needs protection from tourism damage."},
+{n:"Changa Manga",c:'nature',lat:31.06,lon:73.95,i:"Pakistan's first irrigated forest, planted in 1866. A productive forest supplying timber and fuelwood."},
+{n:"Chichawatni",c:'nature',lat:30.53,lon:72.69,i:"Productive forest area in Punjab."},
+{n:"Dir",c:'nature',lat:35.2,lon:71.88,i:"Alpine forests at 4,000–4,500 m."},
+{n:"Waziristan",c:'nature',lat:32.5,lon:69.9,i:"Subtropical scrub forests with thorny bushes, pine nuts and poplar."},
+{n:"Kalat",c:'nature',lat:28.9,lon:66.6,i:"Coniferous forest and princely-state history in Balochistan."},
+{n:"K2",c:'nature',lat:35.88,lon:76.51,i:"Second-highest mountain in the world, in the Karakoram range."},
+{n:"Nanga Parbat",c:'nature',lat:35.24,lon:74.59,i:"Himalayan peak above 8,000 m in Gilgit-Baltistan."},
+{n:"Kirthar Range",c:'nature',lat:26.3,lon:67.4,i:"Mountain range in Sindh and Balochistan with subtropical scrub forest."},
+{n:"Suleiman Range",c:'nature',lat:30.3,lon:69.7,i:"Mountain range in the south of KP and northern Balochistan."},
+{n:"Keti Bandar mangroves",c:'nature',lat:24.1,lon:67.4,i:"Mangroves on the Indus delta, protecting the coast and storing carbon."},
+{n:"Hub Delta mangroves",c:'nature',lat:25.0,lon:66.9,i:"Mangroves where the Hub river meets the sea. Threatened by dams, urbanisation and oil spills."},
+{n:"Mohenjo-daro",c:'hist',lat:27.33,lon:68.14,i:"Indus Valley Civilization site in Sindh with planned cities and drainage. UNESCO World Heritage Site."},
+{n:"Harappa",c:'hist',lat:30.63,lon:72.86,i:"Indus Valley site about 25 km north of Sahiwal."},
+{n:"Mehrgarh",c:'hist',lat:29.4,lon:67.6,i:"Neolithic site in Balochistan, dated about 7000–2500 BCE."},
+{n:"Taxila",c:'hist',lat:33.75,lon:72.84,i:"Gandhara-era Buddhist site with sculptures. Ancient city that needs careful conservation."},
+{n:"Lahore Fort & Badshahi Mosque",c:'hist',lat:31.59,lon:74.31,i:"Mughal monuments in Lahore. Lahore Fort is a UNESCO site."},
+{n:"Shalimar Gardens",c:'hist',lat:31.59,lon:74.38,i:"Mughal garden built in 1641 by Shah Jahan. UNESCO site."},
+{n:"Rohtas Fort",c:'hist',lat:32.96,lon:73.58,i:"Fort built by Sher Shah Suri."},
+{n:"Takht-i-Bahi",c:'hist',lat:34.56,lon:71.97,i:"Buddhist monastery ruins near Mardan."},
+{n:"Sibi",c:'hist',lat:29.54,lon:67.88,i:"Home of the Sibi Mela, a major cultural festival."},
+{n:"Shandur Pass",c:'hist',lat:36.05,lon:72.5,i:"High pass where the Shandur polo festival is held."},
+{n:"Katas Raj",c:'relig',lat:32.69,lon:72.94,i:"Hindu temple complex, an important Hindu pilgrimage site."},
+{n:"Nankana Sahib",c:'relig',lat:31.45,lon:73.7,i:"Birthplace of Guru Nanak and an important Sikh pilgrimage site."},
+{n:"Gurdwara Panja Sahib",c:'relig',lat:33.82,lon:72.69,i:"Sikh pilgrimage site at Hasan Abdal."},
+{n:"Kartarpur Corridor",c:'relig',lat:32.1,lon:74.87,i:"Corridor linking Pakistan to the Kartarpur shrine across the border, a major Sikh pilgrimage route."},
+{n:"Sufi shrines (Multan area)",c:'relig',lat:30.2,lon:71.47,i:"Shrines of Sufi saints that draw religious tourism."},
+{n:"Minto Park, Lahore",c:'event',lat:31.6,lon:74.31,i:"Lahore Resolution (22–24 March 1940) presented by A.K. Fazlul Haq."},
+{n:"Simla (India)",c:'event',lat:31.1,lon:77.17,i:"Simla Conference (1945) ended in failure. Simla Agreement (1972) between Pakistan and India."},
+{n:"Aligarh (India)",c:'event',lat:27.88,lon:78.08,i:"Sir Syed Ahmad Khan founded the MAO school here (1875), later Aligarh Muslim University."},
+{n:"Lucknow (India)",c:'event',lat:26.85,lon:80.95,i:"Lucknow Pact (1916): Congress accepted separate electorates."},
+{n:"Kashmir (Srinagar)",c:'event',lat:34.08,lon:74.8,i:"Kashmir dispute: the main India–Pakistan conflict. UN Resolution 47 (1948) calls for a plebiscite."},
+{n:"Gurdaspur (India)",c:'event',lat:32.04,lon:75.4,i:"Area that the Radcliffe Award placed in India, despite its Muslim majority."},
+{n:"Kargil (Indian-administered)",c:'event',lat:34.56,lon:76.13,i:"Site of the Kargil conflict (1999), which eroded trust between Pakistan and India."},
+{n:"Aksai Chin (China)",c:'event',lat:35.3,lon:79.0,i:"Plateau controlled by China and claimed by India. One of the three actors in the Kashmir conflict."},
+{n:"Kashgar (China)",c:'transport',lat:39.47,lon:75.99,i:"Start point of CPEC and the Karakoram Highway, which ends in Hasan Abdal."},
+{n:"Tarbela Dam",c:'energy',lat:34.1,lon:72.7,i:"Hydroelectric dam on the Indus. Renewable, low running cost, but high initial cost and seasonal water variation."},
+{n:"Mangla Dam",c:'energy',lat:33.1,lon:73.6,i:"Hydroelectric dam on the Jhelum, with few greenhouse gases."},
+{n:"Ghazi Barotha",c:'energy',lat:30.3,lon:71.5,i:"Hydroelectric dam on the Indus."},
+{n:"Chashma",c:'energy',lat:32.4,lon:71.4,i:"Nuclear power complex in Punjab, controlled by the PAEC."},
+{n:"KANUPP, Karachi",c:'energy',lat:24.9,lon:66.9,i:"Pakistan's first nuclear power plant (1971), controlled by the PAEC."},
+{n:"Jhimpir and Gharo wind corridor",c:'energy',lat:24.7,lon:67.6,i:"Wind corridor on the Sindh coast. Climate-friendly, but weather-dependent and noisy."},
+{n:"Sui gas field",c:'energy',lat:28.6,lon:69.0,i:"The largest natural gas field in Pakistan, in Balochistan. Gas is used for power, heating, cooking and fertilizers."},
+{n:"Khairpur gas field",c:'energy',lat:27.5,lon:68.8,i:"Natural gas field in Sindh."},
+{n:"Tharparkar coal",c:'energy',lat:24.7,lon:70.2,i:"Coal in Sindh, among the largest lignite reserves in the world. Mining causes pollution and land degradation."},
+{n:"Lakhra coal",c:'energy',lat:25.6,lon:68.0,i:"Coal in Sindh used for power generation."},
+{n:"Potohar Plateau oil",c:'energy',lat:33.2,lon:72.9,i:"Oil area covering Attock, Chakwal, Jhelum and Kohat."},
+{n:"Badin oil field",c:'energy',lat:24.6,lon:68.8,i:"Oil field in Sindh, also home to sugar mills."},
+{n:"Coal near Quetta",c:'energy',lat:30.2,lon:67.0,i:"Coal deposit used for energy and cement."},
+{n:"Saindak",c:'mineral',lat:29.2,lon:61.5,i:"Copper and gold mine in Balochistan. Copper is used in electrical wiring; gold in electronics and medicine."},
+{n:"Reko Diq",c:'mineral',lat:29.0,lon:61.7,i:"Copper and gold deposit in Balochistan."},
+{n:"Chiniot",c:'mineral',lat:31.7,lon:72.9,i:"Iron ore used for steel production."},
+{n:"Kalabagh",c:'mineral',lat:32.95,lon:71.54,i:"Iron ore used for steel. Also the site of a proposed dam."},
+{n:"Muslim Bagh",c:'mineral',lat:30.95,lon:69.6,i:"Chromite, used for stainless steel and pigments."},
+{n:"Khanozai",c:'mineral',lat:31.0,lon:68.1,i:"Chromite deposit in Balochistan."},
+{n:"Wadh",c:'mineral',lat:26.2,lon:66.5,i:"Chromite deposit in Balochistan."},
+{n:"Khuzdar",c:'mineral',lat:27.8,lon:66.6,i:"Lead deposit used for car batteries, paints and ammunition."},
+{n:"Lasbela",c:'mineral',lat:26.2,lon:66.7,i:"Lead deposit in Balochistan."},
+{n:"Mardan",c:'mineral',lat:34.2,lon:72.0,i:"Lead deposit in KP."},
+{n:"Khewra",c:'mineral',lat:32.65,lon:73.0,i:"Khewra salt mine (rock salt) and gypsum deposit. Gypsum is used in fertilizers, cement and plaster."},
+{n:"Dera Ghazi Khan",c:'mineral',lat:30.05,lon:70.6,i:"Gypsum deposit used in fertilizers, cement, plaster and paper."},
+{n:"Salt Range",c:'mineral',lat:32.7,lon:72.5,i:"Limestone used for steel, construction and cement. Also a coal area."},
+{n:"Chagai",c:'mineral',lat:28.9,lon:64.0,i:"Marble deposit in Balochistan."},
+{n:"Gilgit granite",c:'mineral',lat:35.9,lon:74.3,i:"Granite used for floor tiles, buildings and paving stones."},
+{n:"Hunza rubies",c:'mineral',lat:36.3,lon:74.9,i:"Rubies are found in the Hunza area."},
+{n:"Shigar and Skardu gemstones",c:'mineral',lat:35.4,lon:75.65,i:"Topaz and aquamarine."},
+{n:"Swat emeralds and marble",c:'mineral',lat:35.2,lon:72.4,i:"Emeralds, and marble used for sculpture and monuments."},
+{n:"Rahim Yar Khan",c:'industry',lat:28.4,lon:70.3,i:"Sugar and cotton centre in southern Punjab. Mills face water scarcity and farmers' problems."},
+{n:"Sanghar cotton",c:'industry',lat:26.0,lon:68.9,i:"Cotton production in Sindh."},
+{n:"Bahawalpur cotton",c:'industry',lat:29.4,lon:71.7,i:"Cotton and textile production in southern Punjab."},
+{n:"Nawabshah cotton",c:'industry',lat:26.2,lon:68.4,i:"Cotton production in Sindh."},
+{n:"Cement belt (Salt Range and KP)",c:'industry',lat:32.7,lon:72.5,i:"Cement industry in Punjab and KP."},
+{n:"Sheikhupura fertilizer",c:'industry',lat:31.7,lon:74.0,i:"Fertilizer plants. Energy-intensive, with water and air pollution risks."},
+{n:"Pakistan Steel Mills, Karachi",c:'industry',lat:24.9,lon:67.0,i:"Iron and steel, a key heavy industry in Karachi."},
+{n:"Gujranwala",c:'industry',lat:32.2,lon:74.2,i:"Iron and steel and engineering industry."},
+{n:"Dhabeji SEZ",c:'industry',lat:24.85,lon:67.6,i:"Special Economic Zone in Sindh offering infrastructure to attract investment."},
+{n:"Allama Iqbal Industrial City",c:'industry',lat:31.4,lon:73.1,i:"Special Economic Zone near Faisalabad."},
+{n:"Gwadar Port",c:'transport',lat:25.12,lon:62.33,i:"Deep-sea port on the Arabian Sea, part of CPEC. Makran Coastal Highway cut Karachi–Gwadar travel from about 48 hours to 7."},
+{n:"Bin Qasim Port",c:'transport',lat:24.79,lon:67.35,i:"Warm-water port near Karachi."},
+{n:"Khyber Pass",c:'transport',lat:34.1,lon:71.1,i:"Pass linking Peshawar with Afghanistan and Central Asia. Ancient trade route."},
+{n:"Bolan Pass",c:'transport',lat:29.9,lon:67.3,i:"Pass linking Quetta with the Sindh plains."},
+{n:"Khunjerab Pass",c:'transport',lat:36.85,lon:75.42,i:"Northern pass linking Pakistan with China."},
+{n:"Wagah border",c:'transport',lat:31.6,lon:74.57,i:"Eastern land crossing with India."},
+{n:"Karakoram Highway",c:'transport',lat:34.5,lon:73.5,i:"Highway linking Kashgar (China) to Hasan Abdal, completed 1979 and opened 1986."},
+{n:"Makran Coastal Highway",c:'transport',lat:25.5,lon:63.5,i:"Coastal highway linking Karachi and Gwadar."},
+{n:"Islamabad–Tehran–Istanbul corridor",c:'transport',lat:33.0,lon:64.0,i:"ECO rail and road corridor linking Pakistan to Europe by land (route sketch)."}
+];
+function X(lon){return (lon-60)*23.5}
+function Y(lat){return (40-lat)*27.4}
+(function(){
+  const box=document.getElementById('mapAll'), svg=box.querySelector('svg'), filt=box.querySelector('.mfilt'), pop=box.querySelector('.popup');
+  const NS='http://www.w3.org/2000/svg';
+  svg.innerHTML='<polygon class="land" points="'+PAK_OUTLINE.map(p=>X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join(' ')+'"/>';
+  const labels=[['PAKISTAN',67.0,35.6],['Arabian Sea',62.0,24.2],['Sindh',68.6,27.3],['Punjab',70.6,31.3],['Balochistan',65.0,29.2],['KP',71.9,34.9],['Gilgit-Baltistan',74.5,36.6],['Azad Kashmir',73.6,34.0],['INDIA',75.5,27.0],['AFGHANISTAN',67.0,33.5],['IRAN',60.8,28.5],['CHINA',80.0,37.5]];
+  labels.forEach(([t,lo,la])=>{const e=document.createElementNS(NS,'text');e.setAttribute('class','lbl');e.setAttribute('x',X(lo));e.setAttribute('y',Y(la));e.textContent=t;svg.appendChild(e);});
+  const g=document.createElementNS(NS,'g');
+  PINS.forEach(p=>{
+    const el=document.createElementNS(NS,'g');
+    el.setAttribute('class','pin'); el.setAttribute('data-cat',p.c); el.setAttribute('tabindex','0'); el.setAttribute('role','button'); el.setAttribute('aria-label',p.n);
+    el.innerHTML='<circle cx="'+X(p.lon).toFixed(1)+'" cy="'+Y(p.lat).toFixed(1)+'" r="5.5" fill="'+CAT_COLOR[p.c]+'"/>';
+    const open=()=>{
+      document.querySelectorAll('#mapAll .pin.sel').forEach(x=>x.classList.remove('sel'));
+      el.classList.add('sel');
+      pop.innerHTML='<button class="x" aria-label="Close">×</button><h4></h4><div class="tag"></div><p></p>';
+      pop.querySelector('h4').textContent=p.n;
+      pop.querySelector('.tag').textContent=CATS[p.c];
+      pop.querySelector('p').textContent=p.i;
+      pop.querySelector('.x').onclick=()=>{pop.hidden=true;el.classList.remove('sel');};
+      pop.hidden=false;
+    };
+    el.onclick=open; el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}};
+    g.appendChild(el);
   });
-
-  // Enable/disable hero continue button
-  const heroContinue = document.getElementById("hero-continue");
-  heroContinue.disabled = selectedSymptoms.size === 0;
-
-  evaluateTriage();
-}
-
-function evaluateTriage() {
-  const severity = parseInt(document.getElementById("severity").value);
-  const redflagChest = document.getElementById("redflag-chest").checked;
-  const redflagNeuro = document.getElementById("redflag-neuro").checked;
-
-  const badge = document.getElementById("triage-badge");
-  const title = document.getElementById("triage-title");
-  const desc = document.getElementById("triage-desc");
-  const steps = document.getElementById("triage-steps");
-
-  if (redflagChest || redflagNeuro || severity >= 8) {
-    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800";
-    badge.textContent = "High Urgency / Emergency";
-    title.textContent = "Seek Immediate Emergency Care";
-    desc.textContent = "Your reported symptoms indicate a potentially serious condition requiring immediate evaluation by a medical professional.";
-    steps.innerHTML = `
-      <li class="flex items-center gap-2 text-rose-700 font-semibold"><span class="text-rose-600">•</span> Call emergency services (911) or visit the nearest ER</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Do not drive yourself if experiencing dizziness or severe pain</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Keep track of when symptoms began</li>
-    `;
-  } else if (severity >= 5 || selectedSymptoms.size >= 3) {
-    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800";
-    badge.textContent = "Moderate Urgency";
-    title.textContent = "Schedule Urgent Care Visit";
-    desc.textContent = "Your symptoms warrant clinical evaluation within the next 24 hours to ensure proper treatment and comfort.";
-    steps.innerHTML = `
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Visit a nearby Urgent Care clinic today</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Rest and stay hydrated</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Monitor for any sudden worsening of symptoms</li>
-    `;
-  } else {
-    badge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800";
-    badge.textContent = "Low Urgency";
-    title.textContent = "Self-Care Recommended";
-    desc.textContent = "Based on your selections, home rest and monitoring are currently advised. Stay hydrated and avoid strenuous activities.";
-    steps.innerHTML = `
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Hydrate frequently with electrolytes</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Track temperature every 6 hours</li>
-      <li class="flex items-center gap-2"><span class="text-teal">•</span> Re-evaluate if symptoms persist past 3 days</li>
-    `;
-  }
-}
-
-// Event Listeners
-document.getElementById("severity").addEventListener("input", (e) => {
-  const val = e.target.value;
-  let label = "Mild";
-  if (val >= 8) label = "Severe";
-  else if (val >= 5) label = "Moderate";
-  
-  document.getElementById("severity-val").textContent = `${val} - ${label}`;
-  evaluateTriage();
-});
-
-document.getElementById("duration").addEventListener("change", evaluateTriage);
-document.getElementById("redflag-chest").addEventListener("change", evaluateTriage);
-document.getElementById("redflag-neuro").addEventListener("change", evaluateTriage);
-
-document.getElementById("hero-continue").addEventListener("click", () => {
-  document.getElementById("checker").scrollIntoView({ behavior: "smooth" });
-});
-
-// Initialize on page load
-initChips();
+  svg.appendChild(g);
+  Object.entries(CATS).forEach(([c,label])=>{
+    const b=document.createElement('button'); b.className='btn on';
+    b.innerHTML='<span class="dot" style="background:'+CAT_COLOR[c]+'"></span>'+label;
+    b.onclick=()=>{b.classList.toggle('on'); const on=b.classList.contains('on');
+      svg.querySelectorAll('.pin[data-cat="'+c+'"]').forEach(p=>p.style.display=on?'':'none'); pop.hidden=true;};
+    filt.appendChild(b);
+  });
+  pop.hidden=true;
+})();
 </script>
 </body>
 </html>
